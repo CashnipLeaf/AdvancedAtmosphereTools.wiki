@@ -158,7 +158,7 @@ namespace MCWS_Test_Plugin
             }
             catch (Exception e)
             {
-                Debug.LogError("[" + modname + "] An exception occurred when registering with MCWS. Exception thrown: " + e.ToString());
+                Debug.LogError("Exception thrown when registering with MCWS: " + e.ToString());
             }
             return false;
         }
