@@ -17,7 +17,7 @@ The next three functions return one of the two data arrays that the FlightHandle
 
 All seven functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
 
-[1] coordinate frame the game uses for all physics calculations
+[1] coordinate frame the game uses for all physics calculations   
 [2] coordinate frame normal to the surface
 
 ## Requesting Global Data
