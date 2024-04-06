@@ -1,5 +1,5 @@
 # General Information  
-MCWS allows other mods to request data through its API. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the `FlightHandler`), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
+MCWS allows other mods to request data through its API, which is a static class called `MCWS_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the `FlightHandler`), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
 ## Requesting FlightHandler Data  
 There are seven functions provided to request the data being used by the FlightHandler. The first four will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
