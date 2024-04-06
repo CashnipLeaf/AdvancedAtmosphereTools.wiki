@@ -51,7 +51,7 @@ For all functions:
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
 - The `GlobalWindDelegate` or `GlobalPropertyDelegate` argument corresponds to the function that MCWS will call to retrieve data.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
-The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
+- The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
 
 Your `GlobalWindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
 Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, double[][][]>`   
