@@ -1,7 +1,7 @@
 # Things to know before registering  
-First things first, MCWS was designed to work with arrays of global (planetwide) data. This means then, that **any plugin registering data with MCWS must be capable of providing global data.** 
+First things first, Modular Climate & Weather Systems was designed to work with arrays of global (planetwide) data. This means that any plugin registering data with MCWS **must be capable of providing global data.** 
 
-## Data Format  
+## Data Formatting  
 MCWS expects arrays to arrive as a 3D jagged array with dimensions corresponding to the following axes:  
 `array[longitude][latitude][altitude]`
 
@@ -32,7 +32,7 @@ Under the hood, MCWS requests global data from two timesteps, then interpolates 
 
 While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
 
-To address both of these problems, when data registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
+To address both of these problems, when registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
 
 **IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step.
 
