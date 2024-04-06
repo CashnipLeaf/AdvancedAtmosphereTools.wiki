@@ -9,12 +9,14 @@ All incoming arrays must follow a given set of rules:
 - The dimensions for all three axes must be greater than or equal to 2.
 - The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis does not have this requirement. 
 
-MCWS will reject any array that does not meet the rules outlined above. 
+There are no hard rules on maximum array size. However, I caution against using arrays larger than 180x90x10 to limit memory usage.
 
 The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`, and `z` components corresponding to the north/south, up/down, and east/west components, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
 - `x`: south-to-north
 - `y`: up
 - `z`: west-to-east 
+
+MCWS will transform the vector to the global coordinate frame before using it.
 
 The arrays for temperature and pressure data must come as `double[][][]` arrays, with units of Kelvin and kPa, respectively.
 
