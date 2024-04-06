@@ -1,5 +1,13 @@
 # Things to know before registering  
-First things first, Modular Climate & Weather Systems was designed to work with arrays of global (planetwide) data. This means that any plugin registering data with MCWS **must be capable of providing global data.** 
+First things first, Modular Climate & Weather Systems was designed to work with arrays of global (planetwide) data. This means that any plugin registering data with MCWS **must be capable of providing global data.**
+
+Under the hood, MCWS requests global data from two timesteps, then interpolates between them to derive point data. This means that it will not continually request global data; rather, it does so periodically at fixed intervals (determined by game time, not real time). This was done to limit the overhead of fetching new data. 
+
+While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
+
+To address both of these problems, when registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
+
+**IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step. 
 
 ## Data Formatting  
 MCWS expects arrays to arrive as a 3D jagged array with dimensions corresponding to the following axes:  
@@ -26,15 +34,6 @@ For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond 
 - On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.  
 
 Aside from the array size rules, MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
-
-## Other Considerations
-Under the hood, MCWS requests global data from two timesteps, then interpolates between them to derive point data. This means that it will not continually request global data; rather, it does so periodically at fixed intervals (determined by game time, not real time). This was done to limit the overhead of fetching new data. 
-
-While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
-
-To address both of these problems, when registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
-
-**IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step.
 
 # Registering with MCWS  
 MCWS's API consists of a static class called `MCWS_API`, which provides all of the functions needed to register with it.
