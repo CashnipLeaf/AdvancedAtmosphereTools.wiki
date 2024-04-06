@@ -3,13 +3,13 @@ MCWS allows other mods to request data through its API, which is a static class 
 NOTE: all functions have their return value listed in front of the actual function name.
 
 ## Requesting FlightHandler Data  
-There are seven functions provided to request the data being used by the FlightHandler. The first four will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
+There are seven functions provided to request the data being used by the `FlightHandler`. The first four shown below will retrieve the point data that the `FlightHandler` is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
 - `double GetCurrentTemperature()`: Returns the current temperature.
 - `double GetCurrentPressure()`: Returns the current pressure.   
 
-The next three functions return one of the two data arrays that the FlightHandler has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
+The next three functions shown below will return one of the two data arrays that the `FlightHandler` has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
 - `Vector3[][][] GetCurrentWindData()`: Returns a wind data array.
 - `double[][][] GetCurrentTemperatureData()`: Returns a temperature data array.
 - `double[][][] GetCurrentPressureData()`: Returns a pressure data array.
@@ -63,4 +63,89 @@ You can call all of the above-listed functions directly by adding MCWS as a proj
 ```cs
 using ModularClimateWeatherSystems;
 ```
-However, if that is not practical, below is an example of how one might request data from MCWS's API using the `System.Reflection` library:
+However, if that is not practical, you can also use the `System.Reflection` library to access the API. Below is an example of how to do that, with this specific example fetching the wind vector, temperature, and pressure being used by the `FlightHandler`:
+```cs
+using System;
+using System.Reflection;
+using UnityEngine;
+
+//Replace the namespace with the namespace of your mod.
+namespace MCWS_Example_Plugin
+{
+    [KSPAddon(KSPAddon.Startup.Flight, false)]
+    public class MCWS_Register : MonoBehaviour
+    {
+        MethodInfo wind;
+        MethodInfo temperature;
+        MethodInfo pressure;
+        
+
+        //-----------------------REGISTRATION--------------------------------
+
+        void Start()
+        {
+            CheckMCWS();
+        }
+
+        void FixedUpdate()
+        {
+            Vector3 windvec = Vector3.zero;
+            if (wind != null)
+            {
+                windvec = wind.Invoke(null, new object[]{});
+            }
+
+            double temp = 0.0;
+            if (temperature != null)
+            {
+                temp = temperature.Invoke(null, new object[]{});
+            }
+
+            double press = 0.0;
+            if (pressure != null)
+            {
+                press = pressure.Invoke(null, new object[]{});
+            }
+
+            //do stuff with these values
+        }
+
+        bool CheckMCWS()
+        {
+            try
+            {
+                Type MCWS = null;
+                foreach(var assembly in AssemblyLoader.loadedAssemblies)
+                {
+                    if (assembly.name == "ModularClimateWeatherSystems")
+                    {
+                        var types = assembly.assembly.GetExportedTypes();
+                        foreach (var type in types)
+                        {
+                            if (type.FullName == "ModularClimateWeatherSystems.MCWS_API")
+                            {
+                                MCWS = type;
+                            }
+                        }
+                    }
+                }
+                if (MCWS != null)
+                {
+                    //Get the method info
+                    wind = MCWS.GetMethod("GetCurrentWindVec");
+                    temperature = MCWS.GetMethod("GetCurrentTemperature");
+                    pressure = MCWS.GetMethod("GetCurrentPressure");
+
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("Exception thrown when retrieving MCWS API information: " + e.ToString());
+            }
+            return false;
+        }
+    }
+}
+```
