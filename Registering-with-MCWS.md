@@ -109,12 +109,6 @@ namespace MCWS_Example_Plugin
 
         void Start()
         {
-            RegisterMCWS();
-            Destroy(this);
-        }
-
-        bool RegisterMCWS()
-        {
             try
             {
                 Type MCWS = null;
@@ -153,15 +147,13 @@ namespace MCWS_Example_Plugin
                         GlobalPropertyDelegate pressfunc = GetPressure;
                         wind.Invoke(null, new object[] { body, pressfunc, modname, interval });
                     }
-                    return true;
+                    return;
                 }
-                return false;
             }
             catch (Exception e)
             {
                 Debug.LogError("Exception thrown when registering with MCWS: " + e.ToString());
             }
-            return false;
         }
     }
 }
