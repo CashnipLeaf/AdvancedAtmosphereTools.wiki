@@ -69,7 +69,7 @@ All six functions have a boolean return value. They will return `true` if regist
 - `RankException()`: The returned data array did not have the correct number of dimensions (3).
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
 
-## Plugin Registration   
+## Plugin Registration: An Example   
 Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
 ```cs
 using System;
