@@ -63,7 +63,11 @@ You can call all of the above-listed functions directly by adding MCWS as a proj
 ```cs
 using ModularClimateWeatherSystems;
 ```
-However, if that is not practical, you can also use the `System.Reflection` library to access the API. Below is an example of how to do that, with this specific example fetching the wind vector, temperature, and pressure being used by the `FlightHandler`:
+You can then call the functions directly like so:
+```cs
+MCWS_API.GetCurrentWindVec();
+```
+However, if that is not possible or practical for whatever reason, you can also use the `System.Reflection` library to access the API. Below is an example of how to do that, with this specific example fetching the wind vector, temperature, and pressure being used by the `FlightHandler`:
 ```cs
 using System;
 using System.Reflection;
