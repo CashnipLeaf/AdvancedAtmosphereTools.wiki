@@ -31,6 +31,7 @@ Aside from the array size rules, MCWS has no way to verify that these assumption
 Under the hood, MCWS requests global data from two timesteps, then interpolates between them to derive point data. This means that it will not continually request global data; rather, it does so periodically at fixed intervals (determined by game time, not real time). This was done to limit the overhead of fetching new data. 
 
 While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
+
 To address both of these problems, when data registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
 
 **IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step.
