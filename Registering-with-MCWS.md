@@ -112,7 +112,7 @@ namespace MCWS_Example_Plugin
             try
             {
                 Type MCWS = null;
-                foreach(var assembly in AssemblyLoader.loadedAssemblies)
+                foreach (var assembly in AssemblyLoader.loadedAssemblies)
                 {
                     if (assembly.name == "ModularClimateWeatherSystems")
                     {
