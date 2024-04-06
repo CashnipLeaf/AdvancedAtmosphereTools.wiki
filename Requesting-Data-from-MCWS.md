@@ -58,7 +58,7 @@ All three functions will throw one of the following exceptions if the correspond
 
 If the data retrieval process itself throws an exception, MCWS will return the aforementioned stock parameter and log the exception.
 
-### Requesting Data: An Example
+# Requesting Data: An Example
 You can call all of the above-listed functions directly by adding MCWS as a project reference, then add the following to whatever file will access the API:
 ```cs
 using ModularClimateWeatherSystems;
