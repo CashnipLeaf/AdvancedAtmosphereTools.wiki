@@ -83,9 +83,9 @@ namespace MCWS_Example_Plugin
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
     {
-        const string modname = "Example Plugin"; //Replace this with the name of your mod.
-        const string body = "Kerbin"; //Replace this with the internal name of the body you want to register data for.
-        const double interval = 300.0; //Replace this with the timestep of your data set
+        const string modname = "Example Plugin"; //Replace with the name of your mod.
+        const string body = "Kerbin"; //Replace with the internal name of the body you want to register data for.
+        const double interval = 300.0; //Replace with the timestep of your data set
 
         //-------------DATA FUNCTIONS----------------
         Vector3[][][] GetWind(string body, double time)
