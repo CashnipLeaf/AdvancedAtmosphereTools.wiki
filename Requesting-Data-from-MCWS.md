@@ -75,42 +75,12 @@ namespace MCWS_Example_Plugin
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public class MCWS_Register : MonoBehaviour
     {
+        //the info about the methods
         MethodInfo wind;
         MethodInfo temperature;
         MethodInfo pressure;
-        
-
-        //-----------------------REGISTRATION--------------------------------
 
         void Start()
-        {
-            CheckMCWS();
-        }
-
-        void FixedUpdate()
-        {
-            Vector3 windvec = Vector3.zero;
-            if (wind != null)
-            {
-                windvec = wind.Invoke(null, new object[]{});
-            }
-
-            double temp = 0.0;
-            if (temperature != null)
-            {
-                temp = temperature.Invoke(null, new object[]{});
-            }
-
-            double press = 0.0;
-            if (pressure != null)
-            {
-                press = pressure.Invoke(null, new object[]{});
-            }
-
-            //do stuff with these values
-        }
-
-        bool CheckMCWS()
         {
             try
             {
@@ -136,15 +106,36 @@ namespace MCWS_Example_Plugin
                     temperature = MCWS.GetMethod("GetCurrentTemperature");
                     pressure = MCWS.GetMethod("GetCurrentPressure");
 
-                    return true;
+                    return;
                 }
-                return false;
             }
             catch (Exception e)
             {
                 Debug.LogError("Exception thrown when retrieving MCWS API information: " + e.ToString());
             }
-            return false;
+        }
+
+        void FixedUpdate()
+        {
+            Vector3 windvec = Vector3.zero;
+            if (wind != null)
+            {
+                windvec = wind.Invoke(null, new object[]{});
+            }
+
+            double temp = 0.0;
+            if (temperature != null)
+            {
+                temp = temperature.Invoke(null, new object[]{});
+            }
+
+            double press = 0.0;
+            if (pressure != null)
+            {
+                press = pressure.Invoke(null, new object[]{});
+            }
+
+            //do stuff with these values
         }
     }
 }
