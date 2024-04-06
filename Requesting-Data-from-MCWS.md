@@ -1,7 +1,7 @@
 # General Information  
 MCWS allows other mods to request data through its API. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the `FlightHandler`), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
-## FlightHandler Data  
+## Requesting FlightHandler Data  
 There are seven functions provided to request the data being used by the FlightHandler. The first four will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.
@@ -15,7 +15,7 @@ The next three functions return one of the two data arrays that the FlightHandle
 
 All seven functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
 
-## Requesting Global Data:
+## Requesting Global Data
 You may call one of three functions to request global data from any body at any timestamp:
 - `Vector3[][][] GetGlobalWindData(string body, double time)`
 - `double[][][] GetGlobalTemperatureData(string body, double time)`
@@ -33,7 +33,7 @@ All three functions will throw one of the following exceptions if the correspond
 
 If the data retrieval process itself throws an exception, MCWS will return `null` and log the exception.
 
-## Requesting Point Data:
+## Requesting Point Data
 You may call one of three functions to request point data from any body at any timestamp:
 - `Vector3 GetGlobalWindData(string body, double lon, double lat, double alt, double time)`
 - `double GetGlobalTemperatureData(string body, double lon, double lat, double alt, double time)`
