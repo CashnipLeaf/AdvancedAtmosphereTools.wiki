@@ -62,7 +62,7 @@ Where:
 
 All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
-- `ArgumentNullException()`: The `dlg`, `body`, or `name` argument was null, or either the `body` or `name` arguments returned an empty string.
+- `ArgumentNullException()`: The `dlg` argument was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 - `RankException()`: The returned data array did not have the correct number of dimensions (3).
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
