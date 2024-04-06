@@ -5,8 +5,8 @@ NOTE: all functions have their return value listed in front of the actual functi
 
 ## Requesting FlightHandler Data  
 There are seven functions provided to request the data being used by the FlightHandler. The first four will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
-- `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.
-- `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.
+- `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
+- `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
 - `double GetCurrentTemperature()`: Returns the current temperature.
 - `double GetCurrentPressure()`: Returns the current pressure.   
 
@@ -16,6 +16,9 @@ The next three functions return one of the two data arrays that the FlightHandle
 - `double[][][] GetCurrentPressureData()`: Returns a pressure data array.
 
 All seven functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
+
+[1] coordinate frame the game uses for all physics calculations
+[2] coordinate frame normal to the surface
 
 ## Requesting Global Data
 You may call one of three functions to request global data from any body at any timestamp:
