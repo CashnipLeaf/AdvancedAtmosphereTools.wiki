@@ -36,6 +36,8 @@ To address both of these problems, when data registering with MCWS, you can inpu
 **IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step.
 
 # Registering with MCWS  
+MCWS's API consists of a static class called `MCWS_API`, which provides all of the functions needed to register with it.
+
 MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the `Flight` scene. I recommend registering during either the `MainMenu` or `SpaceCentre` scene.
 ```cs
 RegisterWindData(string body, GlobalWindDelegate dlg, string name)
