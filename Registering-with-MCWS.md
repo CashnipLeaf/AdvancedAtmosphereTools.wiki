@@ -1,8 +1,15 @@
 # Things to know before registering  
 First things first, MCWS was designed to work with arrays of global (planetwide) data. This means then, that **any plugin registering data with MCWS must be capable of providing global data.** 
 
+## Data Format  
 MCWS expects arrays to arrive as a 3D jagged array with indices corresponding to the following axes:  
 `array[longitude][latitude][altitude]`
+
+All incoming arrays must follow a given set of rules:
+- The dimensions for all three axes must be at least 2.
+- The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis can be anything. 
+
+MCWS will reject any array that does not meet the rules outlined above. 
 
 The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`, and `z` components corresponding to the north/south, up/down, and east/west components, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
 - `x`: south-to-north
@@ -11,17 +18,50 @@ The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`,
 
 The arrays for temperature and pressure data must come as `double[][][]` arrays, with units of Kelvin and kPa, respectively.
 
-In addition, all incoming arrays must follow a given set of rules:
-- The dimensions for all three axes must be at least 2.
-- The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis can be anything. 
-
 For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond to longitude, latitude, and altitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
 - The midpoint of the longitude axis (the midpoint between indices `M/2 - 1` and `M/2`) corresponds to the prime meridian, with data from points in the range `[0, M/2 - 1]` inclusive corresponding to the western hemisphere, while data from points in the range `[M/2, M - 1]` inclusive correspond to the eastern hemisphere. 
 - The midpoint of the latitude axis (the midpoint between indices `N/2 - 1` and `N/2`) corresponds to the equator, with data from points in the range `[0, N/2 - 1]` inclusive corresponding to the northern hemisphere, while data from points in the range `[N/2, N - 1]` inclusive correspond to the southern hemisphere. 
-- On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.
-MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
+- On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.  
 
+Aside from the array size rules, MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
+
+## Other Considerations
 Under the hood, MCWS requests global data from two timesteps, then interpolates between them to derive point data. This means that it will not continually request global data; rather, it does so periodically at fixed intervals (determined by game time, not real time). This was done to limit the overhead of fetching new data. 
 
-While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This would also possibly result in a loss of accuracy if local maximums and minimums in the mod's data get skipped over.  
-To address both of these problems, when registering with MCWS, you can input
+While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
+To address both of these problems, when data registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an array as-is without needing to interpolate between two entire arrays.  
+
+**IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step.
+
+# Registering with MCWS  
+MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the `Flight` scene. I recommend registering during either the `MainMenu` or `SpaceCentre` scene.
+```cs
+RegisterWindData(string body, WindDelegate dlg, string name)
+RegisterTimestepWindData(string body, WindDelegate dlg, string name, double timestep)
+
+RegisterTemperatureData(string body, PropertyDelegate dlg, string name)
+RegisterTimestepTemperatureData(string body, PropertyDelegate dlg, string name, double timestep)
+
+RegisterPressureData(string body, PropertyDelegate dlg, string name)
+RegisterTimestepPressureData(string body, PropertyDelegate dlg, string name, double timestep)
+```
+For all functions: 
+- The `body` argument corresponds to the *internal* name of the body you want to register data for.
+- The `WindDelegate` or `PropertyDelegate` argument corresponds to the function that MCWS will call to retrieve data.
+- The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
+The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
+
+Your `WindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
+Your `PropertyDelegate` functions must be convertible to a `Func<string, double, double[][][]>`   
+Where:
+- `string` corresponds to the body that data will be retrieved from
+- `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
+- `Vector3[][][]` or `double[][][]` (the return values) correspond to the data array.   
+
+MCWS will throw one of the following exceptions if the corresponding condition is met:
+- `InvalidOperationException()`: You attempted to register during the `Flight` scene.
+- `ArgumentNullException()`: The `dlg`, `body`, or `name` argument was null, or either the `body` or `name` arguments returned an empty string.
+- `NotFiniteNumberException()`: The `timestep` argument returned a non-finite number (either `NaN` or `Infinity`).
+- `ArgumentOutOfRangeException()`: The `timestep` argument returned a value less than or equal to 0.
+- `RankException()`: The returned data array did not have the correct number of dimensions (3).
+- `FormatException()`: The returned data array did not meet the aforementioned array size rules.
