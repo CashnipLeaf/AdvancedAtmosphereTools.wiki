@@ -1,4 +1,3 @@
-# General Information  
 MCWS allows other mods to request data through its API, which is a static class called `MCWS_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the `FlightHandler`), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
 NOTE: all functions have their return value listed in front of the actual function name.
@@ -58,3 +57,10 @@ All three functions will throw one of the following exceptions if the correspond
 - `ArgumentOutOfRangeException()`: Any of the four `double` arguments were non-finite, the `time` argument was less than zero, the `lon` argument was greater than 180 or less than -180, or the `lat` argument was greater than 90 or less than -90.
 
 If the data retrieval process itself throws an exception, MCWS will return the aforementioned stock parameter and log the exception.
+
+### Requesting Data: An Example
+You can call all of the above-listed functions directly by adding MCWS as a project reference, then add the following to whatever file will access the API:
+```cs
+using ModularClimateWeatherSystems;
+```
+However, if that is not practical, below is an example of how one might request data from MCWS's API using the `System.Reflection` library:
