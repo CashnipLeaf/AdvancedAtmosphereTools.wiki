@@ -75,18 +75,17 @@ using System.Reflection;
 using UnityEngine;
 
 //Replace the namespace with the namespace of your mod.
-namespace MCWS_Test_Plugin
+namespace MCWS_Example_Plugin
 {
-    //DO NOT TOUCH THESE
-    using GlobalWindDelegate = Func<string, double, Vector3[][][]>; //body, time, global wind data (return value)
-    using GlobalPropertyDelegate = Func<string, double, double[][][]>; //body, time, global temperature or pressure data (return value)
+    using GlobalWindDelegate = Func<string, double, Vector3[][][]>; //body, time, wind data array (return value)
+    using GlobalPropertyDelegate = Func<string, double, double[][][]>; //body, time, temperature/pressure data array (return value)
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
     {
-        private const string modname = "My Plugin"; //Replace this with the name of your mod.
-        private const string body = "Kerbin"; //Replace this with the internal name of the body you want to register data for.
-        private const double interval = 300.0; //Replace this with the timestep of your data set
+        const string modname = "Example Plugin"; //Replace this with the name of your mod.
+        const string body = "Kerbin"; //Replace this with the internal name of the body you want to register data for.
+        const double interval = 300.0; //Replace this with the timestep of your data set
 
         //-------------DATA FUNCTIONS----------------
         Vector3[][][] GetWind(string body, double time)
