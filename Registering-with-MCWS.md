@@ -7,7 +7,7 @@ MCWS expects arrays to arrive as a 3D jagged array with dimensions corresponding
 
 All incoming arrays must follow a given set of rules:
 - The dimensions for all three axes must be at least 2.
-- The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis can be anything. 
+- The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis does not have this requirement. 
 
 MCWS will reject any array that does not meet the rules outlined above. 
 
