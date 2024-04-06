@@ -77,8 +77,8 @@ using UnityEngine;
 //Replace the namespace with the namespace of your mod.
 namespace MCWS_Example_Plugin
 {
-    using GlobalWindDelegate = Func<string, double, Vector3[][][]>; //body, time, wind data array (return value)
-    using GlobalPropertyDelegate = Func<string, double, double[][][]>; //body, time, temperature/pressure data array (return value)
+    using GlobalWindDelegate = Func<string, double, Vector3[][][]>;
+    using GlobalPropertyDelegate = Func<string, double, double[][][]>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
@@ -90,17 +90,17 @@ namespace MCWS_Example_Plugin
         //-------------DATA FUNCTIONS----------------
         Vector3[][][] GetWind(string body, double time)
         {
-            //your function to retrieve global wind data
+            //insert function guts here
         }
 
         double[][][] GetTemperature(string body, double time)
         {
-            //your function to retrieve global temperature data
+            //insert function guts here
         }
 
         double[][][] GetPressure(string body, double time)
         {
-            //your function to retrieve global pressure data
+            //insert function guts here
         }
 
         //-----------------------REGISTRATION--------------------------------
