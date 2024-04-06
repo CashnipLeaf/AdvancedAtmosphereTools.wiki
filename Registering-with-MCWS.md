@@ -60,7 +60,7 @@ Where:
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
 - `Vector3[][][]` or `double[][][]` (the return values) correspond to the data array.   
 
-MCWS will throw one of the following exceptions if the corresponding condition is met:
+All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
 - `ArgumentNullException()`: The `dlg`, `body`, or `name` argument was null, or either the `body` or `name` arguments returned an empty string.
 - `NotFiniteNumberException()`: The `timestep` argument returned a non-finite number (either `NaN` or `Infinity`).
