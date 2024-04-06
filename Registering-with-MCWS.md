@@ -2,7 +2,7 @@
 First things first, MCWS was designed to work with arrays of global (planetwide) data. This means then, that **any plugin registering data with MCWS must be capable of providing global data.** 
 
 ## Data Format  
-MCWS expects arrays to arrive as a 3D jagged array with indices corresponding to the following axes:  
+MCWS expects arrays to arrive as a 3D jagged array with dimensions corresponding to the following axes:  
 `array[longitude][latitude][altitude]`
 
 All incoming arrays must follow a given set of rules:
