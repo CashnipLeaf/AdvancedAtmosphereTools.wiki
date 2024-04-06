@@ -38,23 +38,23 @@ To address both of these problems, when data registering with MCWS, you can inpu
 # Registering with MCWS  
 MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the `Flight` scene. I recommend registering during either the `MainMenu` or `SpaceCentre` scene.
 ```cs
-RegisterWindData(string body, WindDelegate dlg, string name)
-RegisterTimestepWindData(string body, WindDelegate dlg, string name, double timestep)
+RegisterWindData(string body, GlobalWindDelegate dlg, string name)
+RegisterTimestepWindData(string body, GlobalWindDelegate dlg, string name, double timestep)
 
-RegisterTemperatureData(string body, PropertyDelegate dlg, string name)
-RegisterTimestepTemperatureData(string body, PropertyDelegate dlg, string name, double timestep)
+RegisterTemperatureData(string body, GlobalPropertyDelegate dlg, string name)
+RegisterTimestepTemperatureData(string body, GlobalPropertyDelegate dlg, string name, double timestep)
 
-RegisterPressureData(string body, PropertyDelegate dlg, string name)
-RegisterTimestepPressureData(string body, PropertyDelegate dlg, string name, double timestep)
+RegisterPressureData(string body, GlobalPropertyDelegate dlg, string name)
+RegisterTimestepPressureData(string body, GlobalPropertyDelegate dlg, string name, double timestep)
 ```
 For all functions: 
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
-- The `WindDelegate` or `PropertyDelegate` argument corresponds to the function that MCWS will call to retrieve data.
+- The `GlobalWindDelegate` or `GlobalPropertyDelegate` argument corresponds to the function that MCWS will call to retrieve data.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
 The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
 
-Your `WindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
-Your `PropertyDelegate` functions must be convertible to a `Func<string, double, double[][][]>`   
+Your `GlobalWindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
+Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, double[][][]>`   
 Where:
 - `string` corresponds to the body that data will be retrieved from
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
@@ -66,3 +66,102 @@ All six functions have a boolean return value. They will return `true` if regist
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 - `RankException()`: The returned data array did not have the correct number of dimensions (3).
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
+
+## Plugin Registration   
+Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
+```cs
+using System;
+using System.Reflection;
+using UnityEngine;
+
+//Replace the namespace with the namespace of your mod.
+namespace MCWS_Test_Plugin
+{
+    //DO NOT TOUCH THESE
+    using GlobalWindDelegate = Func<string, double, Vector3[][][]>; //body, time, global wind data (return value)
+    using GlobalPropertyDelegate = Func<string, double, double[][][]>; //body, time, global temperature or pressure data (return value)
+
+    [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
+    public class MCWS_Register : MonoBehaviour
+    {
+        private const string modname = "My Plugin"; //Replace this with the name of your mod.
+        private const string body = "Kerbin"; //Replace this with the internal name of the body you want to register data for.
+        private const double interval = 300.0; //Replace this with the timestep of your data set
+
+        //-------------DATA FUNCTIONS----------------
+        Vector3[][][] GetWind(string body, double time)
+        {
+            //your function to retrieve global wind data
+        }
+
+        double[][][] GetTemperature(string body, double time)
+        {
+            //your function to retrieve global temperature data
+        }
+
+        double[][][] GetPressure(string body, double time)
+        {
+            //your function to retrieve global pressure data
+        }
+
+        //-----------------------REGISTRATION--------------------------------
+
+        void Start()
+        {
+            RegisterMCWS();
+            Destroy(this);
+        }
+
+        bool RegisterMCWS()
+        {
+            try
+            {
+                Type MCWS = null;
+                foreach(var assembly in AssemblyLoader.loadedAssemblies)
+                {
+                    if (assembly.name == "ModularClimateWeatherSystems")
+                    {
+                        var types = assembly.assembly.GetExportedTypes();
+                        foreach (var type in types)
+                        {
+                            if (type.FullName == "ModularClimateWeatherSystems.MCWS_API")
+                            {
+                                MCWS = type;
+                            }
+                        }
+                    }
+                }
+                if (MCWS != null)
+                {
+                    MethodInfo wind = MCWS.GetMethod("RegisterTimestepWindData");
+                    MethodInfo temperature = MCWS.GetMethod("RegisterTimestepTemperatureData");
+                    MethodInfo pressure = MCWS.GetMethod("RegisterTimestepPressureData");
+
+                    if (wind != null)
+                    {
+                        GlobalWindDelegate windfunc = GetWind;
+                        wind.Invoke(null, new object[] { body, windfunc, modname, interval });
+                    }
+                    if (temperature != null)
+                    {
+                        GlobalPropertyDelegate tempfunc = GetTemperature;
+                        wind.Invoke(null, new object[] { body, tempfunc, modname, interval });
+                    }
+                    if (pressure != null)
+                    {
+                        GlobalPropertyDelegate pressfunc = GetPressure;
+                        wind.Invoke(null, new object[] { body, pressfunc, modname, interval });
+                    }
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[" + modname + "] An exception occurred when registering with MCWS. Exception thrown: " + e.ToString());
+            }
+            return false;
+        }
+    }
+}
+```
