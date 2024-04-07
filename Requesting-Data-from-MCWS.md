@@ -1,15 +1,15 @@
-MCWS allows other mods to request data through its API, which is a static class called `MCWS_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the `FlightHandler`), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
+MCWS allows other mods to request data through its API, which is a static class called `MCWS_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the FlightHandler), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
 NOTE: all functions have their return value listed in front of the actual function name.
 
 ## Requesting FlightHandler Data  
-There are seven functions provided to request the data being used by the `FlightHandler`. The first four shown below will retrieve the point data that the `FlightHandler` is using at that moment, based on the position of the active vessel:
+There are seven functions provided to request the data being used by the FlightHandler. The first four shown below will retrieve the point data that the `FlightHandler` is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
 - `double GetCurrentTemperature()`: Returns the current temperature.
 - `double GetCurrentPressure()`: Returns the current pressure.   
 
-The next three functions shown below will return one of the two data arrays that the `FlightHandler` has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
+The next three functions shown below will return one of the two data arrays that the FlightHandler has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
 - `Vector3[][][] GetCurrentWindData()`: Returns a wind data array.
 - `float[][][] GetCurrentTemperatureData()`: Returns a temperature data array.
 - `float[][][] GetCurrentPressureData()`: Returns a pressure data array.
