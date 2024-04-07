@@ -3,7 +3,7 @@ MCWS allows other mods to request data through its API, which is a static class 
 NOTE: all functions have their return value listed in front of the actual function name.
 
 ## Requesting FlightHandler Data  
-There are seven functions provided to request the data being used by the FlightHandler. The first four shown below will retrieve the point data that the `FlightHandler` is using at that moment, based on the position of the active vessel:
+There are seven functions provided to request the data being used by the FlightHandler. The first four shown below will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
 - `double GetCurrentTemperature()`: Returns the current temperature.
