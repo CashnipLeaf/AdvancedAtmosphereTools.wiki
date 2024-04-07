@@ -10,8 +10,8 @@ To address both of these problems, when registering with MCWS, you can input a t
 **IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step. 
 
 ## Data Formatting  
-MCWS expects arrays to arrive as a 3D jagged array with dimensions corresponding to the following axes:  
-`array[longitude][latitude][altitude]`
+MCWS expects arrays to arrive as a 3D multidimensional array with dimensions corresponding to the following axes:  
+`array[longitude, latitude, altitude]`
 
 All incoming arrays must follow a given set of rules:
 - The dimensions for all three axes must be greater than or equal to 2.
@@ -26,7 +26,7 @@ The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`,
 
 MCWS will transform the vector to the global coordinate frame before using it.
 
-The arrays for temperature and pressure data must come as `float[][][]` arrays, with units of Kelvin and kPa, respectively.
+The arrays for temperature and pressure data must come as `float[,,]` arrays, with units of Kelvin and kPa, respectively.
 
 For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond to longitude, latitude, and altitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
 - The midpoint of the longitude axis (the midpoint between indices `M/2 - 1` and `M/2`) corresponds to the prime meridian, with data from points in the range `[0, M/2 - 1]` inclusive corresponding to the western hemisphere, while data from points in the range `[M/2, M - 1]` inclusive correspond to the eastern hemisphere. 
@@ -56,7 +56,7 @@ For all functions:
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
 
 Your `GlobalWindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
-Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, float[][][]>`   
+Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
 Where:
 - `string` corresponds to the body that data will be retrieved from
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
@@ -80,7 +80,7 @@ using UnityEngine;
 namespace MCWS_Example_Plugin
 {
     using GlobalWindDelegate = Func<string, double, Vector3[][][]>;
-    using GlobalPropertyDelegate = Func<string, double, float[][][]>; 
+    using GlobalPropertyDelegate = Func<string, double, float[,,]>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
