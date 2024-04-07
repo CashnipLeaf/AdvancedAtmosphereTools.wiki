@@ -4,4 +4,4 @@ MCWS adds a new pair of markers to the navball which show prograde and retrograd
 These markers will only appear if you are in an atmosphere, the navball is set to "surface" mode, the wind speed is at least 0.5m/s, and the craft is in motion.
 
 ![](https://github.com/CashnipLeaf/ModularClimateWeatherSystems/blob/main/Images/adjustedprogrademarker.png)  
-Above: the navball showing the green wind-adjusted prograde marker.
+Above: the navball showing the green wind-adjusted prograde marker next to the normal yellow prograde marker.
