@@ -26,7 +26,7 @@ The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`,
 
 MCWS will transform the vector to the global coordinate frame before using it.
 
-The arrays for temperature and pressure data must come as `double[][][]` arrays, with units of Kelvin and kPa, respectively.
+The arrays for temperature and pressure data must come as `float[][][]` arrays, with units of Kelvin and kPa, respectively.
 
 For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond to longitude, latitude, and altitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
 - The midpoint of the longitude axis (the midpoint between indices `M/2 - 1` and `M/2`) corresponds to the prime meridian, with data from points in the range `[0, M/2 - 1]` inclusive corresponding to the western hemisphere, while data from points in the range `[M/2, M - 1]` inclusive correspond to the eastern hemisphere. 
@@ -56,11 +56,11 @@ For all functions:
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
 
 Your `GlobalWindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
-Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, double[][][]>`   
+Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, float[][][]>`   
 Where:
 - `string` corresponds to the body that data will be retrieved from
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
-- `Vector3[][][]` or `double[][][]` (the return values) correspond to the data array.   
+- `Vector3[][][]` or `float[][][]` (the return values) correspond to the data array.   
 
 All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
@@ -80,7 +80,7 @@ using UnityEngine;
 namespace MCWS_Example_Plugin
 {
     using GlobalWindDelegate = Func<string, double, Vector3[][][]>;
-    using GlobalPropertyDelegate = Func<string, double, double[][][]>; 
+    using GlobalPropertyDelegate = Func<string, double, float[][][]>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
@@ -95,12 +95,12 @@ namespace MCWS_Example_Plugin
             //insert function guts here
         }
 
-        double[][][] GetTemperature(string body, double time)
+        float[][][] GetTemperature(string body, double time)
         {
             //insert function guts here
         }
 
-        double[][][] GetPressure(string body, double time)
+        float[][][] GetPressure(string body, double time)
         {
             //insert function guts here
         }
