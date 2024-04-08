@@ -11,7 +11,7 @@ To address both of these problems, when registering with MCWS, you can input a t
 
 ## Data Formatting  
 MCWS expects arrays to arrive as a 3D multidimensional array with dimensions corresponding to the following axes:  
-`array[longitude, latitude, altitude]`
+`array[altitude, latitude, longitude]`
 
 All incoming arrays must follow a given set of rules:
 - The dimensions for all three axes must be greater than or equal to 2.
