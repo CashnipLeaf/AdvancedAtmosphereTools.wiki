@@ -70,8 +70,7 @@ All six functions have a boolean return value. They will return `true` if regist
 
 MCWS will then sample some data from the function(s) to check that things are working properly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
 - `NullReferenceException()`: At least one of the returned data arrays was null.
-- `FormatException()`: The returned data array did not meet the aforementioned array size rules.
-- `DataMisalignedException()`: The three returned wind data arrays were not of identical dimensions. (Specific to the Wind Data Registration functions)
+- `FormatException()`: The returned data array did not meet the aforementioned array size rules. The `RegisterWindData` functions can also throw this exception if all three returned wind arrays are not of identical dimensions.
 
 [3] Logarithmic spacing results in layers being spaced closer together near sea level and farther apart near the karman line.
 ## Plugin Registration: An Example   
