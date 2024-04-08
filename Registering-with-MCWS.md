@@ -61,18 +61,18 @@ Your `PropertyDelegate` functions must be convertible to a `Func<string, double,
 Where:
 - `string` corresponds to the body that data will be retrieved from
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
-- `Vector3[][][]` or `float[][][]` (the return values) correspond to the data array.   
+- `float[,,]` (the return values) correspond to the data array.   
 
 All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
 - `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 
-MCWS will then sample some data from the function(s) to check that things are working properly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
-- `NullReferenceException()`: At least one of the returned data arrays was null.
-- `FormatException()`: The returned data array did not meet the aforementioned array size rules. The `RegisterWindData` functions can also throw this exception if all three returned wind arrays are not of identical dimensions.
+MCWS will then sample some data from the inputted delegate function(s) to check that things are working properly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
+- `ArgumentNullException()`: At least one of the returned data arrays was null.
+- `FormatException()`: The returned data array did not meet the aforementioned array size rules. The `RegisterWindData` functions can also throw this exception if the three returned wind arrays are not of identical dimensions.
 
-[3] Logarithmic spacing results in layers being spaced closer together near sea level and farther apart near the karman line.
+[3] Logarithmic spacing results in layers being spaced closer together near sea level and farther apart near the Karman line.
 ## Plugin Registration: An Example   
 Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
 ```cs
