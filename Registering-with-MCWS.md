@@ -54,7 +54,7 @@ For all functions:
 - The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
 - For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
-- The `scaleLog` argument determines if the spacing between altitude layers should be interpreted as logarithmically spaced (`true`) or evenly spaced (`false`) [3]
+- The `scaleLog` argument determines if the spacing between altitude layers should be interpreted as logarithmically spaced (`true`) or evenly spaced (`false`).[3] Choose whichever better suits your data set.
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
   
 Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
