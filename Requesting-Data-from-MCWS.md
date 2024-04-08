@@ -10,9 +10,9 @@ There are seven functions provided to request the data being used by the FlightH
 - `double GetCurrentPressure()`: Returns the current pressure.   
 
 The next three functions shown below will return one of the two data arrays that the FlightHandler has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
-- `Vector3[][][] GetCurrentWindData()`: Returns a wind data array.
-- `float[][][] GetCurrentTemperatureData()`: Returns a temperature data array.
-- `float[][][] GetCurrentPressureData()`: Returns a pressure data array.
+- `float[][,,] GetCurrentWindData()`: Returns an array of the three wind data arrays.
+- `float[,,] GetCurrentTemperatureData()`: Returns a temperature data array.
+- `float[,,] GetCurrentPressureData()`: Returns a pressure data array.
 
 All seven functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
 
@@ -21,9 +21,9 @@ All seven functions will throw an `InvalidOperationException()` if you attempt t
 
 ## Requesting Global Data
 You may call one of three functions to request global data from any body at any timestamp:
-- `Vector3[][][] GetGlobalWindData(string body, double time)`
-- `float[][][] GetGlobalTemperatureData(string body, double time)`
-- `float[][][] GetGlobalPressureData(string body, double time)`   
+- `float[][,,] GetGlobalWindData(string body, double time)`
+- `float[,,] GetGlobalTemperatureData(string body, double time)`
+- `float[,,] GetGlobalPressureData(string body, double time)`   
 
 Where:
 - `body` is the Internal name of the body you want to request data for.
