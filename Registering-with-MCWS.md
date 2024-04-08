@@ -38,7 +38,7 @@ Aside from the array size rules, MCWS has no way to verify that these assumption
 # Registering with MCWS  
 MCWS's API consists of a static class called `MCWS_API`, which provides all of the functions needed to register with it.
 
-MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the `Flight` scene. I recommend registering during either the `MainMenu` or `SpaceCentre` scene.
+MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering during either the MainMenu or SpaceCentre scene.
 ```cs
 RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name)
 RegisterTimestepWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, double timestep)
@@ -70,7 +70,7 @@ All six functions have a boolean return value. They will return `true` if regist
 MCWS will then sample some data from the function(s) to check that things are working properly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
 - `NullReferenceException()`: At least one of the returned data arrays was null.
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
-- `DataMisalignedException()`: The three returned wind data arrays were not of identical dimensions. (Exclusive to the Wind Data Registration functions)
+- `DataMisalignedException()`: The three returned wind data arrays were not of identical dimensions. (Specific to the Wind Data Registration functions)
 
 ## Plugin Registration: An Example   
 Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
