@@ -19,7 +19,7 @@ All incoming arrays must follow a given set of rules:
 
 There are no hard rules on maximum array size. However, I caution against using arrays larger than 180x90x10 to limit memory usage.
 
-The array for wind data must come as a `Vector3[][][]` array, with the `x`, `y`, and `z` components of the Vector3 structs corresponding to the north/south, up/down, and east/west components, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
+Wind data must come as three separate `float[,,]` arrays, one for each of the `x`, `y`, and `z` components of the wind, which correspond to the north/south, up/down, and east/west directions, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
 - `x`: south-to-north
 - `y`: up
 - `z`: west-to-east 
