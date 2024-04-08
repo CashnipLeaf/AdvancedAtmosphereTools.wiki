@@ -66,6 +66,8 @@ All six functions have a boolean return value. They will return `true` if regist
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
 - `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
+
+MCWS will then sample some data from the function(s) to check that things are working properly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
 - `NullReferenceException()`: At least one of the returned data arrays was null.
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
 - `DataMisalignedException()`: The three returned wind data arrays were not of identical dimensions. (Exclusive to the Wind Data Registration functions)
