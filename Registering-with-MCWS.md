@@ -40,23 +40,23 @@ MCWS's API consists of a static class called `MCWS_API`, which provides all of t
 
 MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the `Flight` scene. I recommend registering during either the `MainMenu` or `SpaceCentre` scene.
 ```cs
-RegisterWindData(string body, GlobalWindDelegate dlg, string name)
-RegisterTimestepWindData(string body, GlobalWindDelegate dlg, string name, double timestep)
+RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name)
+RegisterTimestepWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, double timestep)
 
-RegisterTemperatureData(string body, GlobalPropertyDelegate dlg, string name)
-RegisterTimestepTemperatureData(string body, GlobalPropertyDelegate dlg, string name, double timestep)
+RegisterTemperatureData(string body, PropertyDelegate dlg, string name)
+RegisterTimestepTemperatureData(string body, PropertyDelegate dlg, string name, double timestep)
 
-RegisterPressureData(string body, GlobalPropertyDelegate dlg, string name)
-RegisterTimestepPressureData(string body, GlobalPropertyDelegate dlg, string name, double timestep)
+RegisterPressureData(string body, PropertyDelegate dlg, string name)
+RegisterTimestepPressureData(string body, PropertyDelegate dlg, string name, double timestep)
 ```
 For all functions: 
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
-- The `GlobalWindDelegate` or `GlobalPropertyDelegate` argument corresponds to the function that MCWS will call to retrieve data.
+- The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
+- For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular variety of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
-
-Your `GlobalWindDelegate` function must be convertible to a `Func<string, double, Vector3[][][]>`   
-Your `GlobalPropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
+  
+Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
 Where:
 - `string` corresponds to the body that data will be retrieved from
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
@@ -64,7 +64,7 @@ Where:
 
 All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: You attempted to register during the `Flight` scene.
-- `ArgumentNullException()`: The `dlg` argument was null, or either the `body` or `name` argument was null or was an empty string.
+- `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 - `RankException()`: The returned data array did not have the correct number of dimensions (3).
 - `FormatException()`: The returned data array did not meet the aforementioned array size rules.
@@ -79,7 +79,6 @@ using UnityEngine;
 //Replace the namespace with the namespace of your mod.
 namespace MCWS_Example_Plugin
 {
-    using GlobalWindDelegate = Func<string, double, Vector3[][][]>;
     using GlobalPropertyDelegate = Func<string, double, float[,,]>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
@@ -90,17 +89,25 @@ namespace MCWS_Example_Plugin
         const double interval = 300.0; //Replace with the timestep of your data set
 
         //-------------DATA FUNCTIONS----------------
-        Vector3[][][] GetWind(string body, double time)
+        float[,,] GetWindX(string body, double time)
+        {
+            //insert function guts here
+        }
+        float[,,] GetWindY(string body, double time)
+        {
+            //insert function guts here
+        }
+        float[,,] GetWindZ(string body, double time)
         {
             //insert function guts here
         }
 
-        float[][][] GetTemperature(string body, double time)
+        float[,,] GetTemperature(string body, double time)
         {
             //insert function guts here
         }
 
-        float[][][] GetPressure(string body, double time)
+        float[,,] GetPressure(string body, double time)
         {
             //insert function guts here
         }
@@ -134,17 +141,19 @@ namespace MCWS_Example_Plugin
 
                     if (wind != null)
                     {
-                        GlobalWindDelegate windfunc = GetWind;
-                        wind.Invoke(null, new object[] { body, windfunc, modname, interval });
+                        PropertyDelegate windfuncX = GetWindX;
+                        PropertyDelegate windfuncY = GetWindY;
+                        PropertyDelegate windfuncZ = GetWindZ;
+                        wind.Invoke(null, new object[] { body, windfuncX, windfuncY, windfuncZ, modname, interval });
                     }
                     if (temperature != null)
                     {
-                        GlobalPropertyDelegate tempfunc = GetTemperature;
+                        PropertyDelegate tempfunc = GetTemperature;
                         wind.Invoke(null, new object[] { body, tempfunc, modname, interval });
                     }
                     if (pressure != null)
                     {
-                        GlobalPropertyDelegate pressfunc = GetPressure;
+                        PropertyDelegate pressfunc = GetPressure;
                         wind.Invoke(null, new object[] { body, pressfunc, modname, interval });
                     }
                     return;
