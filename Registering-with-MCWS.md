@@ -17,7 +17,7 @@ All incoming arrays must follow a given set of rules:
 - The dimensions for all three axes must be greater than or equal to 2.
 - The dimensions for the longitude and latitude axes must be even numbers (i.e. divisible by 2). The dimension for the altitude axis does not have this requirement. 
 
-There are no hard rules on maximum array size. However, I caution against using arrays larger than 180x90x10 to limit memory usage.
+There are no hard rules on maximum array size. However, I caution against using arrays larger than 10x90x180 to limit memory usage.
 
 Wind data must come as three separate `float[,,]` arrays, one for each of the `x`, `y`, and `z` components of the wind, which correspond to the north/south, up/down, and east/west directions, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
 - `x`: south-to-north
