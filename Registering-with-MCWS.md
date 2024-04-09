@@ -70,7 +70,8 @@ All six functions have a boolean return value. They will return `true` if regist
 
 MCWS will sample some data from the inputted delegate function(s) to check that things are working properly and data is formatted correctly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
 - `ArgumentNullException()`: At least one of the returned data arrays was null.
-- `FormatException()`: The returned data array did not meet the aforementioned array size rules. The `RegisterWindData` functions can also throw this exception if the three returned wind arrays are not of identical dimensions.
+- `FormatException()`: The returned data array did not meet the aforementioned array size rules. The `RegisterWindData` functions can also throw this exception if the three returned wind arrays are not of identical dimensions.  
+If no exceptions are thrown, and no other mod has registered data for the given body, then your mod will be registered as a data source for MCWS.
 
 ## Plugin Registration: An Example   
 Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
