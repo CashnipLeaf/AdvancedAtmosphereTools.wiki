@@ -64,7 +64,7 @@ Where:
 - `float[,,]` (the return values) correspond to the data array.   
 
 All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
-- `InvalidOperationException()`: You attempted to register during the `Flight` scene.
+- `InvalidOperationException()`: Registration was attempted during the Flight scene.
 - `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 
