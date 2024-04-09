@@ -28,10 +28,10 @@ MCWS will transform the vector to the global coordinate frame before using it.
 
 The arrays for temperature and pressure data must come as `float[,,]` arrays, with units of Kelvin and kPa, respectively.
 
-For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond to longitude, latitude, and altitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
-- The midpoint of the longitude axis (the midpoint between indices `M/2 - 1` and `M/2`) corresponds to the prime meridian, with data from points in the range `[0, M/2 - 1]` inclusive corresponding to the western hemisphere, while data from points in the range `[M/2, M - 1]` inclusive correspond to the eastern hemisphere. 
+For a given array of dimensions `M`x`N`x`H`, where `M`, `N`, and `H` correspond to altitude, latitude, and longitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
+- The midpoint of the longitude axis (the midpoint between indices `H/2 - 1` and `H/2`) corresponds to the prime meridian, with data from points in the range `[0, H/2 - 1]` inclusive corresponding to the western hemisphere, while data from points in the range `[H/2, H - 1]` inclusive correspond to the eastern hemisphere. 
 - The midpoint of the latitude axis (the midpoint between indices `N/2 - 1` and `N/2`) corresponds to the equator, with data from points in the range `[0, N/2 - 1]` inclusive corresponding to the northern hemisphere, while data from points in the range `[N/2, N - 1]` inclusive correspond to the southern hemisphere. 
-- On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.  
+- On the altitude axis, index `0` corresponds to sea level, while index `M-1` corresponds to the Karman Line.  
 
 Aside from the array size rules, MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
 
