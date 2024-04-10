@@ -80,7 +80,7 @@ using UnityEngine;
 //Replace the namespace with the namespace of your mod.
 namespace MCWS_Example_Plugin
 {
-    using GlobalPropertyDelegate = Func<string, double, float[,,]>; 
+    using PropertyDelegate = Func<string, double, float[,,]>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
