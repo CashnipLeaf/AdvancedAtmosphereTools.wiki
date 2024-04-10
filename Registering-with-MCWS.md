@@ -10,8 +10,8 @@ To address both of these problems, when registering with MCWS, you can input a t
 **IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step. 
 
 ## Data Formatting  
-MCWS expects arrays to arrive as a 3D multidimensional array with dimensions corresponding to the following axes:  
-`array[altitude, latitude, longitude]`
+MCWS expects arrays to arrive as a 3D multidimensional arrays of `float` values with dimensions corresponding to the following axes:  
+`float[altitude, latitude, longitude]`
 
 For all incoming arrays, the dimensions for all three axes must be greater than or equal to 2. There are no hard rules on maximum array size. However, I caution against using arrays larger than 10x90x180 to limit memory usage.
 
