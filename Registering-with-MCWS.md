@@ -36,21 +36,21 @@ MCWS's API consists of a static class called `MCWS_API`, which provides all of t
 
 MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering during either the MainMenu or SpaceCentre scene.
 ```cs
-RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, bool scaleLog)
-RegisterTimestepWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, bool scaleLog, double timestep)
+RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, float altitudeScaleFactor)
+RegisterTimestepWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, float altitudeScaleFactor, double timestep)
 
-RegisterTemperatureData(string body, PropertyDelegate dlg, string name, bool scaleLog)
-RegisterTimestepTemperatureData(string body, PropertyDelegate dlg, string name, bool scaleLog, double timestep)
+RegisterTemperatureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor)
+RegisterTimestepTemperatureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep)
 
-RegisterPressureData(string body, PropertyDelegate dlg, string name, bool scaleLog)
-RegisterTimestepPressureData(string body, PropertyDelegate dlg, string name, bool scaleLog, double timestep)
+RegisterPressureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor)
+RegisterTimestepPressureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep)
 ```
 For all functions: 
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
 - The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
 - For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
-- The `scaleLog` argument determines if the spacing between altitude layers should be interpreted as logarithmically spaced (`true`) or evenly spaced (`false`). Logarithmic spacing results in layers being spaced closer together near sea level and farther apart near the Karman line.
+- The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1.
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular version of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
   
 Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
