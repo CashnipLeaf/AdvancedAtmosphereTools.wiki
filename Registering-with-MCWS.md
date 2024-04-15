@@ -50,7 +50,7 @@ For all functions:
 - The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
 - For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
-- The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1.
+- The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1. 
 - The `Timestep` variant of each function includes the aforementioned timestep input in the form of the `timestep` argument, which corresponds to the timestep in seconds. If you use the regular version of each function, MCWS will use a default timestep of 300 seconds (5 minutes).
   
 Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
