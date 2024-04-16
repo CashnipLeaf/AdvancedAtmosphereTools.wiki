@@ -6,8 +6,8 @@ NOTE: all functions have their return value listed in front of the actual functi
 There are seven functions provided to request the data being used by the FlightHandler. The first four shown below will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
-- `double GetCurrentTemperature()`: Returns the current temperature.
-- `double GetCurrentPressure()`: Returns the current pressure.   
+- `double GetCurrentTemperature()`: Returns the current temperature in Kelvin (K).
+- `double GetCurrentPressure()`: Returns the current pressure in Pascals (Pa).  
 
 The next three functions shown below will return one of the two data arrays that the FlightHandler has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
 - `float[][,,] GetCurrentWindData()`: Returns an array of the three wind data arrays.
