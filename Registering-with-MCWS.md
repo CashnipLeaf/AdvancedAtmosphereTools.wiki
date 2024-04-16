@@ -22,7 +22,7 @@ Wind data must come as three separate `float[,,]` arrays, one for each of the `x
 
 MCWS will transform the vector to the global coordinate frame before using it.
 
-The arrays for temperature and pressure data must come as `float[,,]` arrays, with units of Kelvin and kPa, respectively.
+The arrays for temperature and pressure data must come as `float[,,]` arrays, with units of Kelvin (K) and Pascals (Pa), respectively.
 
 For a given array of dimensions `H`x`N`x`M`, where `H`, `N`, and `M` correspond to altitude, latitude, and longitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
 - The midpoint of the longitude axis corresponds to the prime meridian, with data from points in the range `[0, midpoint]` inclusive corresponding to the western hemisphere, while data from points in the range `[midpoint, M - 1]` inclusive correspond to the eastern hemisphere. 
@@ -88,6 +88,7 @@ namespace MCWS_Example_Plugin
         const string modname = "Example Plugin"; //Replace with the name of your mod.
         const string body = "Kerbin"; //Replace with the internal name of the body you want to register data for.
         const double interval = 300.0; //Replace with the timestep of your data set
+        const float scaleFactor = 1.25;
 
         //-------------DATA FUNCTIONS----------------
         float[,,] GetWindX(string body, double time)
@@ -145,17 +146,17 @@ namespace MCWS_Example_Plugin
                         PropertyDelegate windfuncX = GetWindX;
                         PropertyDelegate windfuncY = GetWindY;
                         PropertyDelegate windfuncZ = GetWindZ;
-                        wind.Invoke(null, new object[] { body, windfuncX, windfuncY, windfuncZ, modname, false, interval });
+                        wind.Invoke(null, new object[] { body, windfuncX, windfuncY, windfuncZ, modname, scaleFactor, interval });
                     }
                     if (temperature != null)
                     {
                         PropertyDelegate tempfunc = GetTemperature;
-                        wind.Invoke(null, new object[] { body, tempfunc, modname, false, interval });
+                        wind.Invoke(null, new object[] { body, tempfunc, modname, scaleFactor, interval });
                     }
                     if (pressure != null)
                     {
                         PropertyDelegate pressfunc = GetPressure;
-                        wind.Invoke(null, new object[] { body, pressfunc, modname, false, interval });
+                        wind.Invoke(null, new object[] { body, pressfunc, modname, scaleFactor, interval });
                     }
                     return;
                 }
