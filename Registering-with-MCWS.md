@@ -26,7 +26,7 @@ The arrays for temperature and pressure data must come as `float[,,]` arrays, wi
 
 For a given array of dimensions `H`x`N`x`M`, where `H`, `N`, and `M` correspond to altitude, latitude, and longitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
 - The midpoint of the longitude axis corresponds to the prime meridian, with data from points in the range `[0, midpoint]` inclusive corresponding to the western hemisphere, while data from points in the range `[midpoint, M - 1]` inclusive correspond to the eastern hemisphere. 
-- The midpoint of the latitude axis corresponds to the equator, with data from points in the range `[0, midpoint]` inclusive corresponding to the northern hemisphere, while data from points in the range `[midpoint, N - 1]` inclusive correspond to the southern hemisphere. 
+- Index 0 on the latitude axis corresponds to the North Pole, while index N-1 corresponds to the South Pole.
 - On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.  
 
 Aside from the minimum array size rule, MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
