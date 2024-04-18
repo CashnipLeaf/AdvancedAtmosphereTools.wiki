@@ -34,7 +34,7 @@ Aside from the minimum array size rule, MCWS has no way to verify that these ass
 # Registering with MCWS  
 MCWS's API consists of a static class called `MCWS_API`, which provides all of the functions needed to register with it.
 
-MCWS provides six functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering during either the MainMenu or SpaceCentre scene.
+MCWS provides three functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering on the MainMenu scene.
 ```cs
 RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, float altitudeScaleFactor, double timestep)
 
@@ -56,14 +56,14 @@ Where:
 - `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
 - `float[,,]` (the return values) correspond to the data array.   
 
-All six functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
+All three functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
 - `InvalidOperationException()`: Registration was attempted during the Flight scene.
 - `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
 - `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
 
 MCWS will sample some data from the inputted delegate function(s) to check that things are working properly and data is formatted correctly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
 - `ArgumentNullException()`: At least one of the returned data arrays was null.
-- `FormatException()`: The returned data array was below the minimum required size of 2x2x2. The `RegisterWindData` functions can also throw this exception if the three returned wind arrays are not of identical dimensions.  
+- `FormatException()`: The returned data array was below the minimum required size of 2x2x2. The `RegisterWindData` function can also throw this exception if the three returned wind arrays are not of identical dimensions.  
 
 If no exceptions are thrown, and no other mod has registered data for the given body, then your mod will be registered as a data source for MCWS.
 
