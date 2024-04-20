@@ -45,7 +45,7 @@ RegisterPressureData(string body, PropertyDelegate dlg, string name, float altit
 For all functions: 
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
 - The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
-- For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
+> - For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
 - The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1. 
 - The `timestep` argument corresponds to the timestep in seconds.
