@@ -1,1 +1,1 @@
-Please reach out to me if you need any clarifications on what was presented here.
+Please reach out to me if you need any clarifications on anything presented in this wiki, or if following the instructions correctly leads to an error.
