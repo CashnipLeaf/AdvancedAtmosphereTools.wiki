@@ -1,6 +1,6 @@
 MCWS an integrated binary file reader and a system to use flowmap textures. This page will show you how to use these systems.
 
-IMPORTANT: MCWS will always prefer binary wind data over flowmaps.
+**IMPORTANT:** MCWS will _always_ prefer binary wind data over flowmaps.
 
 # Flowmaps  
 Flowmaps encode wind data into a texture file, with red representing east/west, green representing north/south, and blue representing up/down. If desired, multiple of them can be used to define prevailing winds at different altitudes. 
