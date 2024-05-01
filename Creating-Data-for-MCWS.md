@@ -149,7 +149,8 @@ Lastly, the data must have the following units:
 **Failure to meet the above criteria will result in undefined behavior.**
 
 ## The Configs  
-The binary file reader also uses .cfg files to determine how to read the data. This starts with the same top-level node as the flowmaps, `MCWS_DATA`, with the `body` key indicating the celestial body the data is meant for. 
+The binary file reader also uses .cfg files to determine how to read the data. This starts with the same top-level node as the flowmaps, `MCWS_DATA`, with the `body` key indicating the celestial body the data is meant for.  
+
 NOTE: No examples are shown here, but Flowmaps and binary data can go in the same `MCWS_DATA` node. 
 
 (All examples going forward will use Kerbin as an example, but this will work for any other celestial body)
