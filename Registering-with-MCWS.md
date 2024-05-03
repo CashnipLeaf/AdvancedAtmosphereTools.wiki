@@ -50,7 +50,7 @@ For all functions:
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
 - The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1. 
 - The `timestep` argument corresponds to the timestep in seconds.
-- The `modelTop` argument defines where the data set ends. If set to 0, this key will be ignored. Default value is 0.
+- The `modelTop` argument defines where the data set ends. If set to 0, this value will be ignored.
   
 Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
 Where:
