@@ -36,11 +36,12 @@ MCWS's API consists of a static class called `MCWS_API`, which provides all of t
 
 MCWS provides three functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering on the MainMenu scene.
 ```cs
-RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name, float altitudeScaleFactor, double timestep)
+RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name,
+    float altitudeScaleFactor, double timestep, double modelTop)
 
-RegisterTemperatureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep)
+RegisterTemperatureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep, double modelTop)
 
-RegisterPressureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep)
+RegisterPressureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep, double modelTop)
 ```
 For all functions: 
 - The `body` argument corresponds to the *internal* name of the body you want to register data for.
@@ -49,6 +50,7 @@ For all functions:
 - The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
 - The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1. 
 - The `timestep` argument corresponds to the timestep in seconds.
+- The `modelTop` argument defines where the data set ends. If set to 0, this key will be ignored. Default value is 0.
   
 Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
 Where:
