@@ -188,7 +188,7 @@ timesteps = //integer for the number of timestamps
 timestepLength = //duration between timestamps in seconds
 scaleFactor = //(optional, float) sets the spacing between altitude layers. If not entered, a default value of 1 will be used. This value cannot be less than 1.
 initialOffset = //(optional, int) the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
-modelTop = //(optional, float) The altitude where the data set ends. If set to 0, this key will be ignored. Default value is 0.
+modelTop = //(optional, float) The altitude in meters where the data set ends. Above this altitude, MCWS will begin to switch over to using stock values. If set to 0, this key will be ignored. Default value is 0.
 invertAltitude = //(optional, Boolean) By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
 ```
 - For the `readOrder` key, you can change the order of the values shown to match the order that your data is stored in. If there is a set of data in the .bin file that MCWS won't use between sets of data that MCWS will use, you can add a "spacer" value to skip over that section of data.   
