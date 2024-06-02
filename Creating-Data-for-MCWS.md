@@ -190,6 +190,8 @@ scaleFactor = //(optional, float) sets the spacing between altitude layers. If n
 initialOffset = //(optional, int) the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
 modelTop = //(optional, float) The altitude in meters where the data set ends. Above this altitude, MCWS will begin to switch over to using stock values. If set to 0, this key will be ignored. Default value is 0.
 invertAltitude = //(optional, Boolean) By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
+longitudeOffset = //(optional, float) Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
+verticalWindMultiplier = //(optional, float) Multiply vertical winds by this value.
 ```
 - For the `readOrder` key, you can change the order of the values shown to match the order that your data is stored in. If there is a set of data in the .bin file that MCWS won't use between sets of data that MCWS will use, you can add a "spacer" value to skip over that section of data.   
 NOTE: You may not have duplicates of any values in the readorder except for the "spacer" value.
@@ -254,6 +256,7 @@ scaleFactor = //(optional) sets the spacing between altitude layers. If not ente
 initialOffset = //(optional, int) the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
 modelTop = //(optional, float) The altitude where the data set ends. If set to 0, this key will be ignored. Default value is 0.
 invertAltitude = //(optional, Boolean) By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
+longitudeOffset = //(optional, float) Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
 ```
 
 The `Temperature_Data` and `Pressure_Data` nodes only need one filepath input, like so:
@@ -275,7 +278,10 @@ combined = true
 path = //path to file
 readOrder = windX, windY, windZ //the order that the wind data components are arranged in. you may change the order of these values as needed, but all three must be present.
 ``` 
-
+You may optionally add the following key:
+```
+verticalWindMultiplier = //(optional, float) Multiply vertical winds by this value.
+```
 Your final `MCWS_DATA` node might look something like the following:
 ```
 MCWS_DATA
