@@ -6,8 +6,8 @@ RegisterPressureData(string body, PropertyDelegate dlg, string name)
 ```
 where
 ```cs
-WindDelegate = Func<string, double, double, double, double, Vector3>;
-PropertyDelegate = Func<string, double, double, double, double, double>;
+WindDelegate = Func<string, double, double, double, double, Vector3>; //body, lon, lat, alt, time, Vector3 (return value)
+PropertyDelegate = Func<string, double, double, double, double, double>; //body, lon, lat, alt, time, double (return value)
 ```
 
 Wind Vectors are done in the format of:
