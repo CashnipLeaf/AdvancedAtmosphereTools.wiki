@@ -1,73 +1,23 @@
-# Things to know before registering  
-First things first, Modular Climate & Weather Systems was designed to work with arrays of global (planetwide) data. This means that any plugin registering data with MCWS **must be capable of providing global data.**
-
-Under the hood, MCWS requests global data from two timesteps, then interpolates between them to derive point data. This means that it will not continually request global data; rather, it does so periodically at fixed intervals (determined by game time, not real time). This was done to limit the overhead of fetching new data. 
-
-While this method greatly reduces how often data needs to be retrieved, it does pose a few problems. The most obvious is that the timestep for MCWS's data retrieval won't necessarily match that of the registered mod's data, forcing potentially costly interpolations. This could also lead to reduced accuracy if local maximums and minimums in the mod's data get skipped over.  
-
-To address both of these problems, when registering with MCWS, you can input a time step value, which MCWS will use to set the timestamps where it fetches new data. This means that, assuming the time stamps are synchronized, you can pass an entire array as-is without needing to interpolate between two arrays, which can be very time-consuming, especially if your dataset is of a fairly high resolution.  
-
-**IMPORTANT:** MCWS will assume the first timestamp in your data set is 0.0 seconds, KSP universal time. If this is not the case, it may **completely** negate the benefit of a synchronized time step. 
-
-## Data Formatting  
-MCWS expects arrays to arrive as a 3D multidimensional arrays of `float` values with dimensions corresponding to the following axes:  
-`float[altitude, latitude, longitude]`
-
-For all incoming arrays, the dimensions for all three axes must be greater than or equal to 2. There are no hard rules on maximum array size. However, I caution against using arrays larger than 10x90x180 to limit memory usage.
-
-Wind data must come as three separate `float[,,]` arrays, one for each of the `x`, `y`, and `z` components of the wind, which correspond to the north/south, up/down, and east/west directions, respectively, of the wind vector in meters per second. A positive value for each component corresponds to the following directions:
-- `x`: south-to-north
-- `y`: up
-- `z`: west-to-east 
-
-MCWS will transform the vector to the global coordinate frame before using it.
-
-The arrays for temperature and pressure data must come as `float[,,]` arrays, with units of Kelvin (K) and Pascals (Pa), respectively.
-
-For a given array of dimensions `H`x`N`x`M`, where `H`, `N`, and `M` correspond to altitude, latitude, and longitude, respectively, MCWS will assume the following: (assuming all dimensions are zero-indexed)
-- The midpoint of the longitude axis corresponds to the prime meridian, with data from points in the range `[0, midpoint]` inclusive corresponding to the western hemisphere, while data from points in the range `[midpoint, M - 1]` inclusive correspond to the eastern hemisphere. 
-- Index 0 on the latitude axis corresponds to the North Pole, while index N-1 corresponds to the South Pole.
-- On the altitude axis, index `0` corresponds to sea level, while index `H-1` corresponds to the Karman Line.  
-
-Aside from the minimum array size rule, MCWS has no way to verify that these assumptions are correct, so make sure your data is formatted correctly!
-
-# Registering with MCWS  
-MCWS's API consists of a static class called `MCWS_API`, which provides all of the functions needed to register with it.
-
-MCWS provides three functions to register data, two for each of wind, temperature, and pressure. You may call these functions during any scene other than the Flight scene. I recommend registering on the MainMenu scene.
+If you would like to supply data to MCWS with your own plugin, the API allows you to do this. There are three functions which you can call to register your mod:
 ```cs
-RegisterWindData(string body, PropertyDelegate dlgx, PropertyDelegate dlgy, PropertyDelegate dlgz, string name,
-    float altitudeScaleFactor, double timestep, double modelTop)
-
-RegisterTemperatureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep, double modelTop)
-
-RegisterPressureData(string body, PropertyDelegate dlg, string name, float altitudeScaleFactor, double timestep, double modelTop)
+RegisterWindData(string body, WindDelegate dlg, string name)
+RegisterTemperatureData(string body, PropertyDelegate dlg, string name)
+RegisterPressureData(string body, PropertyDelegate dlg, string name)
 ```
-For all functions: 
-- The `body` argument corresponds to the *internal* name of the body you want to register data for.
-- The `dlg` argument(s) corresponds to the function that MCWS will call to retrieve data.
-> - For wind data, the `dlgX`, `dlgY`, and `dlgZ` arguments correspond to the functions that MCWS will call to retrieve the X, Y, and Z components of the wind, respectively.
-- The `name` argument corresponds to a name for your mod. (This is only used for logging and debugging purposes, but you cannot leave it empty)
-- The `altitudeScaleFactor` argument determines the factor the spacing increases with altitude. A scaleFactor of 1.3, for instance, means that the spacing between layers increases by a factor of 1.3 for each subsequent layer, while a scaleFactor of 1 means that layers are evenly spaced. This value cannot be less than 1. 
-- The `timestep` argument corresponds to the timestep in seconds.
-- The `modelTop` argument defines the altitude that the data set ends. Above this altitude, MCWS will transition over to using stock values. If set to 0, this value will be ignored.
-  
-Your `PropertyDelegate` functions must be convertible to a `Func<string, double, float[,,]>`   
-Where:
-- `string` corresponds to the body that data will be retrieved from
-- `double` corresponds to the timestamp in KSP universal time (seconds since the start of a save).
-- `float[,,]` (the return values) correspond to the data array.   
+where
+```cs
+WindDelegate = Func<string, double, double, double, double, Vector3>;
+PropertyDelegate = Func<string, double, double, double, double, double>;
+```
 
-All three functions have a boolean return value. They will return `true` if registration was successful, return `false` if another mod has already registered for that body, or throw one of the following exceptions if the corresponding condition is met:
-- `InvalidOperationException()`: Registration was attempted during the Flight scene.
-- `ArgumentNullException()`: Any of the `dlg` arguments was null, or either the `body` or `name` argument was null or was an empty string.
-- `ArgumentOutOfRangeException()`: The `timestep` argument was non-finite or was less than or equal to 0.
+Wind Vectors are done in the format of:
+- X = North/South
+- Y = Up/Down
+- Z = East/West
+where all values are in meters per second (m/s).
 
-MCWS will sample some data from the inputted delegate function(s) to check that things are working properly and data is formatted correctly before completing the registration process. It will throw one of following exceptions if the corresponding condition is met:
-- `ArgumentNullException()`: At least one of the returned data arrays was null.
-- `FormatException()`: The returned data array was below the minimum required size of 2x2x2. The `RegisterWindData` function can also throw this exception if the three returned wind arrays are not of identical dimensions.  
-
-If no exceptions are thrown, and no other mod has registered data for the given body, then your mod will be registered as a data source for MCWS.
+Temperature must be in Kelvin (K)
+Pressure must be in Pascals (Pa)
 
 ## Plugin Registration: An Example   
 Below is an example of how one might register their mod with MCWS via its API using the `System.Reflection` library:
@@ -79,39 +29,31 @@ using UnityEngine;
 //Replace the namespace with the namespace of your mod.
 namespace MCWS_Example_Plugin
 {
-    using PropertyDelegate = Func<string, double, float[,,]>; 
+    using WindDelegate = Func<string, double, double, double, double, Vector3>;
+    using PropertyDelegate = Func<string, double, double, double, double, double>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
     public class MCWS_Register : MonoBehaviour
     {
         const string modname = "Example Plugin"; //Replace with the name of your mod.
         const string body = "Kerbin"; //Replace with the internal name of the body you want to register data for.
-        const double interval = 300.0; //Replace with the timestep of your data set
-        const float scaleFactor = 1.25;
 
         //-------------DATA FUNCTIONS----------------
-        float[,,] GetWindX(string body, double time)
-        {
-            //insert function guts here
-        }
-        float[,,] GetWindY(string body, double time)
-        {
-            //insert function guts here
-        }
-        float[,,] GetWindZ(string body, double time)
+        Vector3 GetWind(string body, double lon, double lat, double alt, double time)
         {
             //insert function guts here
         }
 
-        float[,,] GetTemperature(string body, double time)
+        double GetTemperature(string body, double lon, double lat, double alt, double time)
         {
             //insert function guts here
         }
 
-        float[,,] GetPressure(string body, double time)
+        double GetPressure(string body, double lon, double lat, double alt, double time)
         {
             //insert function guts here
         }
+        
 
         //-----------------------REGISTRATION--------------------------------
 
