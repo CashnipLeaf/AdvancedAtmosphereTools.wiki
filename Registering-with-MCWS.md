@@ -84,20 +84,18 @@ namespace MCWS_Example_Plugin
 
                     if (wind != null)
                     {
-                        PropertyDelegate windfuncX = GetWindX;
-                        PropertyDelegate windfuncY = GetWindY;
-                        PropertyDelegate windfuncZ = GetWindZ;
-                        wind.Invoke(null, new object[] { body, windfuncX, windfuncY, windfuncZ, modname, scaleFactor, interval });
+                        WindDelegate windfunc = GetWind;
+                        wind.Invoke(null, new object[] { body, windfunc, modname });
                     }
                     if (temperature != null)
                     {
                         PropertyDelegate tempfunc = GetTemperature;
-                        wind.Invoke(null, new object[] { body, tempfunc, modname, scaleFactor, interval });
+                        wind.Invoke(null, new object[] { body, tempfunc, modname });
                     }
                     if (pressure != null)
                     {
                         PropertyDelegate pressfunc = GetPressure;
-                        wind.Invoke(null, new object[] { body, pressfunc, modname, scaleFactor, interval });
+                        wind.Invoke(null, new object[] { body, pressfunc, modname });
                     }
                     return;
                 }
