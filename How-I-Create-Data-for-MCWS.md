@@ -23,7 +23,7 @@ In this section, I'll go over setting up the software.
 
 (TODO)
 
-### Creating the Configs
+## Creating the Configs
 
 (TODO)
 
