@@ -3,21 +3,13 @@ MCWS allows other mods to request data through its API, which is a static class 
 NOTE: all functions have their return value listed in front of the actual function name.
 
 ## Requesting FlightHandler Data  
-There are seven functions provided to request the data being used by the FlightHandler. The first four shown below will retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
+There are four functions provided to retrieve the point data that the FlightHandler is using at that moment, based on the position of the active vessel:
 - `Vector3 GetCurrentWindVec()`: Returns the current wind vector in the global coordinate frame.[1]
 - `Vector3 GetRawWindVec()`: Returns the current wind vector in the local coordinate frame.[2]
 - `double GetCurrentTemperature()`: Returns the current temperature in Kelvin (K).
 - `double GetCurrentPressure()`: Returns the current pressure in Pascals (Pa).  
 
-The next three functions shown below will return one of the two data arrays that the FlightHandler has cached for each data type. MCWS will select which of the two arrays to return on a nearest-neighbor basis based on the current in-game time.
-- `float[][,,] GetCurrentWindData()`: Returns an array of the three wind data arrays.
-- `float[,,] GetCurrentTemperatureData()`: Returns a temperature data array.
-- `float[,,] GetCurrentPressureData()`: Returns a pressure data array.
-
-All seven functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
-
-[1] coordinate frame the game uses for all physics calculations   
-[2] coordinate frame normal to the surface
+All four functions will throw an `InvalidOperationException()` if you attempt to call them outside of the `Flight` scene, as the FlightHandler is not active outside of this scene.
 
 ## Requesting Global Data
 You may call one of three functions to request global data from any body at any timestamp:
@@ -39,9 +31,9 @@ If the data retrieval process itself throws an exception, MCWS will return `null
 
 ## Requesting Point Data
 You may call one of three functions to request point data from any body at any timestamp:
-- `Vector3 GetGlobalWindData(string body, double lon, double lat, double alt, double time)`
-- `double GetGlobalTemperatureData(string body, double lon, double lat, double alt, double time)`
-- `double GetGlobalPressureData(string body, double lon, double lat, double alt, double time)`   
+- `Vector3 GetWindData(string body, double lon, double lat, double alt, double time)`
+- `double GetTemperatureData(string body, double lon, double lat, double alt, double time)`
+- `double GetPressureData(string body, double lon, double lat, double alt, double time)`   
 
 Where:
 - `body` is the Internal name of the body you want to request data for.
