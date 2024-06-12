@@ -141,6 +141,8 @@ There are a few things to know about the reader. First off, all data must be sto
 
 Second, all data in your .bin files must be represented as single-precision floating points (`System.Single()` in C#) and stored in a little-endian byte order.
 
+Thirdly, the default position for index 0 on the longitude axis is 0 degrees longitude, or the prime meridian. (This position can be adjusted, details are further below)
+
 Lastly, the data must have the following units:
 - Wind: m/s, with the X component representing north/south, Y component representing up/down, and Z component representing east/west.
 - Temperature: Kelvin (K)
@@ -149,11 +151,11 @@ Lastly, the data must have the following units:
 **Failure to meet the above criteria will result in undefined behavior.**
 
 ## The Configs  
-The binary file reader also uses .cfg files to determine how to read the data. This starts with the same top-level node as the flowmaps, `MCWS_DATA`, with the `body` key indicating the celestial body the data is meant for.  
+The binary file reader also uses .cfg files to determine how to read the data. This starts with the same top-level node as the flowmaps, `MCWS_DATA`, with the `body` key indicating the celestial body the data is meant for. (Again, this is the **internal** name of the body)  
 
 NOTE: No examples are shown here, but Flowmaps and binary data can go in the same `MCWS_DATA` node. 
 
-(All examples going forward will use Kerbin as an example, but this will work for any other celestial body)
+(All examples going forward will use Kerbin as an example, but this will work for **any** other celestial body)
 ```
 MCWS_DATA
 {
