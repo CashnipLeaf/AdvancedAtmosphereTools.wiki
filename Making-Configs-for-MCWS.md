@@ -176,7 +176,7 @@ MCWS_DATA
     }
 }
 ```
-There are eight total keys you need to add to the `Combined_Data` node, plus four optionals key. They are as follows:
+There are seven total keys you need to add to the `Combined_Data` node, plus a bunch of optional key. The required keys are as follows:
 ```
 path = //filepath to file inside the GameData folder
 readOrder = windY, windZ, windX, temperature, spacer, pressure //sets the order to read the data. 
@@ -186,12 +186,16 @@ sizeLat = //integer for the size of the latitude axis
 sizeAlt = //integer for the size of the altitude axis
 timesteps = //integer for the number of timestamps
 timestepLength = //duration between timestamps in seconds
-scaleFactor = //(optional, float) sets the spacing between altitude layers. If not entered, a default value of 1 will be used. This value cannot be less than 1.
-initialOffset = //(optional, int) the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
-modelTop = //(optional, float) The altitude in meters where the data set ends. Above this altitude, MCWS will begin to switch over to using stock values. If set to 0, this key will be ignored. Default value is 0.
-invertAltitude = //(optional, Boolean) By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
-longitudeOffset = //(optional, float) Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
-verticalWindMultiplier = //(optional, float) Multiply vertical winds by this value.
+```
+The optional keys are as follows:
+```
+scaleFactor = /float, sets the spacing between altitude layers. If not entered, a default value of 1 will be used. This value cannot be less than 1.
+initialOffset = //integer, the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
+modelTop = //float, The altitude in meters where the data set ends. Above this altitude, MCWS will begin to switch over to using stock values. If set to 0, this key will be ignored. Default value is 0.
+invertAltitude = //boolean. By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
+longitudeOffset = //float, Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
+verticalWindMultiplier = //float, Multiply vertical winds by this value.
+timeOffset = //float, your data set will start this many seconds into its loop.
 ```
 - For the `readOrder` key, you can change the order of the values shown to match the order that your data is stored in. If there is a set of data in the .bin file that MCWS won't use between sets of data that MCWS will use, you can add a "spacer" value to skip over that section of data.   
 NOTE: You may not have duplicates of any values in the readorder except for the "spacer" value.
@@ -245,18 +249,23 @@ MCWS_DATA
 }
 ```
 
-All three nodes must have the following set of values:
+All three nodes must have the following set of required values:
 ```
 sizeLon = //integer for the size of the longitude axis
 sizeLat = //integer for the size of the latitude axis
 sizeAlt = //integer for the size of the altitude axis
 timesteps = //integer for the number of timestamps
 timestepLength = //duration between timestamps in seconds
-scaleFactor = //(optional) sets the spacing between altitude layers. If not entered, a default value of 1 will be used. This value cannot be less than 1
-initialOffset = //(optional, int) the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
-modelTop = //(optional, float) The altitude where the data set ends. If set to 0, this key will be ignored. Default value is 0.
-invertAltitude = //(optional, Boolean) By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
-longitudeOffset = //(optional, float) Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
+```
+Plus the following set of optional values:
+```
+scaleFactor = /float, sets the spacing between altitude layers. If not entered, a default value of 1 will be used. This value cannot be less than 1.
+initialOffset = //integer, the number of bytes to skip over at the beginning of the file. If not entered, a default value of 0 will be used.
+modelTop = //float, The altitude in meters where the data set ends. Above this altitude, MCWS will begin to switch over to using stock values. If set to 0, this key will be ignored. Default value is 0.
+invertAltitude = //boolean. By default, MCWS will read altitude layers as though they are arranged from bottom to top. Set this to true to reverse the reading order for altitude layers.
+longitudeOffset = //float, Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
+verticalWindMultiplier = //float, Multiply vertical winds by this value.
+timeOffset = //float, your data set will start this many seconds into its loop.
 ```
 
 The `Temperature_Data` and `Pressure_Data` nodes only need one filepath input, like so:
