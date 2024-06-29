@@ -78,9 +78,9 @@ namespace MCWS_Example_Plugin
                 }
                 if (MCWS != null)
                 {
-                    MethodInfo wind = MCWS.GetMethod("RegisterTimestepWindData");
-                    MethodInfo temperature = MCWS.GetMethod("RegisterTimestepTemperatureData");
-                    MethodInfo pressure = MCWS.GetMethod("RegisterTimestepPressureData");
+                    MethodInfo wind = MCWS.GetMethod("RegisterWindData");
+                    MethodInfo temperature = MCWS.GetMethod("RegisterTemperatureData");
+                    MethodInfo pressure = MCWS.GetMethod("RegisterPressureData");
 
                     if (wind != null)
                     {
@@ -90,12 +90,12 @@ namespace MCWS_Example_Plugin
                     if (temperature != null)
                     {
                         PropertyDelegate tempfunc = GetTemperature;
-                        wind.Invoke(null, new object[] { body, tempfunc, modname });
+                        temperature.Invoke(null, new object[] { body, tempfunc, modname });
                     }
                     if (pressure != null)
                     {
                         PropertyDelegate pressfunc = GetPressure;
-                        wind.Invoke(null, new object[] { body, pressfunc, modname });
+                        pressure.Invoke(null, new object[] { body, pressfunc, modname });
                     }
                     return;
                 }
