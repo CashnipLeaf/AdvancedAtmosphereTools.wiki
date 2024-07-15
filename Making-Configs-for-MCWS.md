@@ -149,7 +149,9 @@ These three maps are grouped into one section because they have nearly identical
 
 For this example, I will show how a `TemperatureOffsetMap` is set up, though all three of these maps are set up in the same way.
 
-Using the same `MCWS_DATA` top-level node as the Flowmaps, we add a `TemperatureOffsetMap` node to the `MCWS_DATA` node
+**IMPORTANT:** Similar to the flowmaps, these maps should **not** be flipped on the horizontal or vertical axis.
+
+Using the same `MCWS_DATA` top-level node as the Flowmaps, we add a `TemperatureOffsetMap` node to the `MCWS_DATA` node:
 ```
 MCWS_DATA
 {
