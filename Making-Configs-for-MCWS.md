@@ -181,9 +181,9 @@ TimeMultiplierCurve
 ```
 If this looks somewhat similar to a heightmap's node, that is intentional. This is intended to be used by planet modders who are used to PQS mods.
 
-For the `TemperatureOffsetMap`, the value derived from the map will get directly added to the temperature. 
+For the `TemperatureOffsetMap`, the value derived from the map will get directly added to the temperature. As an example, if the value derived from the map is 30, then the temperature in the region will receive an increase of 30K (Kelvin).
 
-For both the `TemperatureSwingMultiplierMap` and `PressureMultiplierMap`, the value derived from the map is added to or subtracted from 1. As an example, if the value derived from a `PressureMultiplierMap` is 0.1, this will correspond to a 1.1x multiplier to static pressure (or a 10% increase), while if the value derived is -0.1, this will correspond to a 0.9x multiplier to static pressure (or a 10% decrease).
+For both the `TemperatureSwingMultiplierMap` and `PressureMultiplierMap`, the value derived from the map is added to 1. As an example, if the value derived from a `PressureMultiplierMap` is 0.1, this will correspond to a 1.1x multiplier (10% increase) to static pressure, while a derived value of -0.1 corresponds to a 0.9x multiplier (10% decrease) to static pressure.
 
 ## Map Scrolling
 
