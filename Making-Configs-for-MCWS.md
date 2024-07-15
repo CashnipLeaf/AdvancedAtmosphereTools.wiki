@@ -13,7 +13,7 @@ MCWS can use data encoded as a texture/map. There are four options for doing so:
 
 A given body can have multiple of these maps, allowing for more varied pressure/temperature behavior with altitude
 
-## Flowmaps  
+# Flowmaps  
 Flowmaps encode wind data into a texture file, with red representing east/west, green representing north/south, and blue representing up/down. If desired, multiple of them can be used to define prevailing winds at different altitudes. 
 
 An important thing to note is that a flowmap reads a value on a range of [-1,1], while the color on a flowmap has a range of [0,1]. Thus, a color of `0.5`, or 127 on the color range [0,255] represents a neutral (or zero) wind speed for that direction. 
@@ -143,7 +143,7 @@ TimeSpeedMultiplierCurve
     //NOTE: this will override the TimeSettings node.
 }
 ```
-## TemperatureOffsetMap, TemperatureSwingMultiplierMap, and PressureMultiplierMap  
+# TemperatureOffsetMap, TemperatureSwingMultiplierMap, and PressureMultiplierMap  
 
 These three maps are grouped into one section because they have nearly identical functionality, and all have the same keys.
 
