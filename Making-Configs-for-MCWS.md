@@ -1,6 +1,19 @@
-MCWS an integrated binary file reader and a system to use flowmap textures. This page will show you how to use these systems.
+MCWS has two systems for adding data to planets:
+1. A system that bases its data on textures (or "maps", if you will)
+2. A system that directly uses binary data
 
-# Flowmaps  
+This page will show you how to use these systems.
+
+# Textures/Maps
+MCWS can use data encoded as a texture/map. There are four options for doing so:
+- Flowmap, which encodes wind data as a texture
+- TemperatureOffsetMap, which adds a straight offset to the temperature in the area
+- TemperatureSwingMultiplierMap, which adds a multiplier to the day/night temperature swing in the area
+- PressureMultiplierMap, which adds a multiplier to the static pressure
+
+A given body can have multiple of these maps, allowing for more varied pressure/temperature behavior with altitude
+
+## Flowmaps  
 Flowmaps encode wind data into a texture file, with red representing east/west, green representing north/south, and blue representing up/down. If desired, multiple of them can be used to define prevailing winds at different altitudes. 
 
 An important thing to note is that a flowmap reads a value on a range of [-1,1], while the color on a flowmap has a range of [0,1]. Thus, a color of `0.5`, or 127 on the color range [0,255] represents a neutral (or zero) wind speed for that direction. 
@@ -55,7 +68,7 @@ MCWS_DATA
 ```
 You may add multiple `Flowmap` nodes if desired.
 
-# Advanced Flowmap Usage  
+## Advanced Flowmap Usage  
 This section covers more advanced settings that can be used with flowmaps. All of these must be placed **inside** the corresponding flowmap node.
 
 ## Altitude-based Fade Behavior   
@@ -130,6 +143,63 @@ TimeSpeedMultiplierCurve
     //NOTE: this will override the TimeSettings node.
 }
 ```
+## TemperatureOffsetMap, TemperatureSwingMultiplierMap, and PressureMultiplierMap  
+
+These three maps are grouped into one section because they have nearly identical functionality, and all have the same keys.
+
+For this example, I will show how a `TemperatureOffsetMap` is set up, though all three of these maps are set up in the same way.
+
+Using the same `MCWS_DATA` top-level node as the Flowmaps, we add a `TemperatureOffsetMap` node to the `MCWS_DATA` node
+```
+MCWS_DATA
+{
+    body = Kerbin
+    
+    TemperatureOffsetMap
+    {
+
+    }
+}
+```
+The following keys and floatcurves then can be entered:
+```
+map = //file path to the map, starting inside KSP's GameData folder
+deformity = //the range between the minimum (totally black, hex color #000000) and maximum (fully white, hex color #FFFFFF) values of the map
+offset = //the value that the minimum on the map corresponds to
+normalizeAltitudeCurves = //boolean, set this to true if your altitude multiplier curve uses a 0-1 scale instead of a 0-(edge of atmosphere) scale
+
+AltitudeMultiplierCurve
+{
+    //float curve specifying a multiplier for the effect based on altitude. 
+    //Default has the effect terminating at 30% of the body's atmosphere height
+}
+
+TimeMultiplierCurve
+{
+    //float curve specifying a multiplier for the effect based on time.
+}
+```
+If this looks somewhat similar to a heightmap's node, that is intentional. This is intended to be used by planet modders who are used to PQS mods.
+
+For the `TemperatureOffsetMap`, the value derived from the map will get directly added to the temperature. 
+
+For both the `TemperatureSwingMultiplierMap` and `PressureMultiplierMap`, the value derived from the map is added to or subtracted from 1. As an example, if the value derived from a `PressureMultiplierMap` is 0.1, this will correspond to a 1.1x multiplier to static pressure (or a 10% increase), while if the value derived is -0.1, this will correspond to a 0.9x multiplier to static pressure (or a 10% decrease).
+
+## Map Scrolling
+
+All four maps have the ability to scroll across the body in the east/west direction. You must first enter the following key into the map's node to specify that it can scroll:
+```
+canScroll = True
+```
+Then, you must add ONE of the following keys to specify the scrolling speed:
+```
+scrollPeriod = //the time it takes for the map to make one rotation around the body
+scrollRate = //the rate that the map scrolls around the body in radians per second
+scrollRateD = //the rate that the map scrolls around the body in degrees per second
+```
+A positive value will lead to the map scrolling east-to-west, while a negative value leads to scrolling west-to-east.
+
+NOTE: if a scrolling rate/period that would lead to undefined behavior is entered, scrolling will be disabled for that map as a failsafe.
 
 # The Binary Reader
 If you have climate data stored in a binary format (e.g. `.bin`, `npy`, etc), then MCWS can translate that binary data into usable in-game data.
@@ -137,7 +207,8 @@ If you have climate data stored in a binary format (e.g. `.bin`, `npy`, etc), th
 There are a few things to know about the reader. First off, all data must be stored in row-major order in the following order:  
 - `[data type, timestep, altitude, latitude, longitude]`  
 
-Second, all data in your .bin files must be represented as single-precision floating points (`System.Single()` in C#) and stored in a little-endian byte order.
+Second, all data in your .bin files must be represented as floating points (`System.Single()` or `System.Double()` in C#) and stored in a little-endian byte order. If you have your data stored in a double-precision format, you will need to specify this in your config. 
+- (IMPORTANT: If you incorrectly specify double-precision when your data is single-precision, or vice versa, this will lead to undefined behavior)
 
 Thirdly, the default position for index 0 on the longitude axis is 0 degrees longitude, or the prime meridian. (This position can be adjusted, details are further below)
 
@@ -196,6 +267,8 @@ invertAltitude = //boolean. By default, MCWS will read altitude layers as though
 longitudeOffset = //float, Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
 verticalWindMultiplier = //float, Multiply vertical winds by this value.
 timeOffset = //float, your data set will start this many seconds into its loop.
+
+doublePrecision = //boolean, set this to "true" if your data is encoded as double-precision floats rather than single-precision
 ```
 - For the `readOrder` key, you can change the order of the values shown to match the order that your data is stored in. If there is a set of data in the .bin file that MCWS won't use between sets of data that MCWS will use, you can add a "spacer" value to skip over that section of data.   
 NOTE: You may not have duplicates of any values in the readorder except for the "spacer" value.
@@ -266,6 +339,8 @@ invertAltitude = //boolean. By default, MCWS will read altitude layers as though
 longitudeOffset = //float, Rotate your data set around the planet on the longitudinal axis. This can help center properties for tidally locked bodies.
 verticalWindMultiplier = //float, Multiply vertical winds by this value.
 timeOffset = //float, your data set will start this many seconds into its loop.
+
+doublePrecision = //boolean, set this to "true" if your data is encoded as double-precision floats rather than single-precision
 ```
 
 The `Temperature_Data` and `Pressure_Data` nodes only need one filepath input, like so:
