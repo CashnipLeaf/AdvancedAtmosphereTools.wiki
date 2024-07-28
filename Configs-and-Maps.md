@@ -1,11 +1,12 @@
 Advanced Atmosphere Tools primarily uses maps for its data. There are six maps and two floatcurves that AdvAtmoTools will accept:  
 
-FloatCurves:
+**FloatCurves:**
 - MolarMassCurve, which defines the avg. molar mass as a function of altitude
 - AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude.
 
+A given body can only have one MolarMassCurve and one AdiabaticIndexCurve.
 
-Maps:
+**Maps:**
 - Flowmap, which encodes wind data as a texture
 - TemperatureOffsetMap, which adds a straight offset to the temperature in the area
 - TemperatureSwingMultiplierMap, which adds a multiplier to the day/night temperature swing in the area
@@ -13,7 +14,7 @@ Maps:
 - MolarMassOffsetMap, which adds an offset to the molar mass
 - AdiabaticIndexOffsetMap, which adds an offset to the adiabatic index.
 
-A given body can have multiple of these maps, allowing for more varied pressure/temperature behavior with altitude
+A given body can have multiple of these maps, allowing for more varied pressure/temperature behavior with altitude.
 
 # Flowmaps  
 Flowmaps encode wind data into a texture file, with red representing east/west, green representing north/south, and blue representing up/down. If desired, multiple of them can be used to define prevailing winds at different altitudes. 
