@@ -1,4 +1,4 @@
-If you would like to supply data to MCWS with your own plugin, the API allows you to do this. There are three functions which you can call to register your mod:
+If you would like to supply data to AdvancedAtmoTools with your own plugin, the API allows you to do this. There are three functions which you can call to register your mod:
 ```cs
 RegisterWindData(string body, WindDelegate dlg, string name)
 RegisterTemperatureData(string body, PropertyDelegate dlg, string name)
@@ -27,13 +27,13 @@ using System.Reflection;
 using UnityEngine;
 
 //Replace the namespace with the namespace of your mod.
-namespace MCWS_Example_Plugin
+namespace AAT_Example_Plugin
 {
     using WindDelegate = Func<string, double, double, double, double, Vector3>;
     using PropertyDelegate = Func<string, double, double, double, double, double>; 
 
     [KSPAddon(KSPAddon.Startup.SpaceCentre, true)]
-    public class MCWS_Register : MonoBehaviour
+    public class AAT_Register : MonoBehaviour
     {
         const string modname = "Example Plugin"; //Replace with the name of your mod.
         const string body = "Kerbin"; //Replace with the internal name of the body you want to register data for.
@@ -61,26 +61,26 @@ namespace MCWS_Example_Plugin
         {
             try
             {
-                Type MCWS = null;
+                Type AAT = null;
                 foreach (var assembly in AssemblyLoader.loadedAssemblies)
                 {
-                    if (assembly.name == "ModularClimateWeatherSystems")
+                    if (assembly.name == "AdvancedAtmosphereTools")
                     {
                         var types = assembly.assembly.GetExportedTypes();
                         foreach (var type in types)
                         {
-                            if (type.FullName == "ModularClimateWeatherSystems.MCWS_API")
+                            if (type.FullName == "AdvancedAtmosphereTools.AAT_API")
                             {
-                                MCWS = type;
+                                AAT = type;
                             }
                         }
                     }
                 }
-                if (MCWS != null)
+                if (AAT != null)
                 {
-                    MethodInfo wind = MCWS.GetMethod("RegisterWindData");
-                    MethodInfo temperature = MCWS.GetMethod("RegisterTemperatureData");
-                    MethodInfo pressure = MCWS.GetMethod("RegisterPressureData");
+                    MethodInfo wind = AAT.GetMethod("RegisterWindData");
+                    MethodInfo temperature = AAT.GetMethod("RegisterTemperatureData");
+                    MethodInfo pressure = AAT.GetMethod("RegisterPressureData");
 
                     if (wind != null)
                     {
@@ -102,7 +102,7 @@ namespace MCWS_Example_Plugin
             }
             catch (Exception e)
             {
-                Debug.LogError("Exception thrown when registering with MCWS: " + e.ToString());
+                Debug.LogError("Exception thrown when registering with AdvancedAtmosphereTools: " + e.ToString());
             }
         }
     }
