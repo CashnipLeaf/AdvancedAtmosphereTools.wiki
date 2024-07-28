@@ -1,4 +1,4 @@
-Advanced Atmosphere Tools allows other mods to request data through its API, which is a static class called `AAT_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the FlightHandler), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
+Advanced Atmosphere Tools allows other mods to request data through its API, which is a static class called `AAT_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the FlightHandler), or you can request it from whatever body and timestamp you choose. In the latter case, AdvAtmoTools will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
 NOTE: all functions have their return value listed in front of the actual function name.
 
@@ -21,13 +21,13 @@ Where:
 - `body` is the Internal name of the body you want to request data for.
 - `time` is the Timestamp.
 
-MCWS will then retrieve the array of global data from the plugin that has registered for that body, or return `null` if either the body does not exist in-game or if no plugin has registered for that body. 
+AdvAtmoTools will then retrieve the array of global data from the plugin that has registered for that body, or return `null` if either the body does not exist in-game or if no plugin has registered for that body. 
 
 All three functions will throw one of the following exceptions if the corresponding condition is met:
 - `ArgumentNullException()`: The `body` argument was null or returned an empty string.
 - `ArgumentOutOfRangeException()`: The `time` argument was non-finite or was less than zero.  
 
-If the data retrieval process itself throws an exception, MCWS will return `null` and log the exception.
+If the data retrieval process itself throws an exception, AdvAtmoTools will return `null` and log the exception.
 
 ## Requesting Point Data
 You may call one of three functions to request point data from any body at any timestamp:
@@ -42,7 +42,7 @@ Where:
 - `alt` is the Altitude.
 - `time` is the Timestamp.
 
-AAT will then try to retrieve the array of global data from the plugin that has registered for that body, then derive point data from that array. If the returned array of global data is null, MCWS will return a zero vector in the case of wind, or the stock parameter from the given body based on altitude in the case of temperature and pressure.
+AdvAtmoTools will then try to retrieve the array of global data from the plugin that has registered for that body, then derive point data from that array. If the returned array of global data is null, AdvAtmoTools will return a zero vector in the case of wind, or the stock parameter from the given body based on altitude in the case of temperature and pressure.
 
 All three functions will throw one of the following exceptions if the corresponding condition is met:
 - `ArgumentNullException()`: The `body` argument was null or returned an empty string.
@@ -51,7 +51,7 @@ All three functions will throw one of the following exceptions if the correspond
 If the data retrieval process itself throws an exception, MCWS will return the aforementioned stock parameter and log the exception.
 
 # Requesting Data: An Example
-You can call all of the above-listed functions directly by adding MCWS as a project reference, then add the following to whatever file will access the API:
+You can call all of the above-listed functions directly by adding AdvAtmoTools as a project reference, then add the following to whatever file will access the API:
 ```cs
 using AdvancedAtmosphereTools;
 ```
