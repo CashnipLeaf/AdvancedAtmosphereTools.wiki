@@ -10,7 +10,8 @@ Maps:
 - TemperatureOffsetMap, which adds a straight offset to the temperature in the area
 - TemperatureSwingMultiplierMap, which adds a multiplier to the day/night temperature swing in the area
 - PressureMultiplierMap, which adds a multiplier to the static pressure
-- Molar
+- MolarMassOffsetMap, which adds an offset to the molar mass
+- AdiabaticIndexOffsetMap, which adds an offset to the adiabatic index.
 
 A given body can have multiple of these maps, allowing for more varied pressure/temperature behavior with altitude
 
@@ -25,12 +26,12 @@ An important thing to note is that a flowmap reads a value on a range of [-1,1],
 **IMPORTANT:** The flowmap should **not** be flipped on the horizontal or vertical axis.
 
 ## Basic Flowmap Usage  
-To add a flowmap, we first start with a Top-Level config node called `MCWS_DATA`. Then we add a `body` key to represent the body we want to add the flowmap to. 
+To add a flowmap, we first start with a Top-Level config node called `AdvancedAtmosphereTools`. Then we add a `body` key to represent the body we want to add the flowmap to. 
 NOTE: This is the **internal** name of the body, not the display name.  
 
 Then, we create a `Flowmap` node.
 ```
-MCWS_DATA
+AdvancedAtmosphereTools
 {
     body = Kerbin
 
@@ -51,9 +52,9 @@ map = (file path to your texture, starting inside the GameData folder. e.g. "MyF
 ```
 NOTE: The windSpeed key defines the maximum wind speed for *each component.* Therefore, it is possible to have a local wind speed higher than the base speed depending on the values in the flowmap.
 
-Your final `MCWS_Data` node might look something like this:
+Your final `AdvancedAtmosphereTools` node might look something like this:
 ```
-MCWS_DATA
+AdvancedAtmosphereTools
 {
     body = Kerbin
 
@@ -144,17 +145,44 @@ TimeSpeedMultiplierCurve
     //NOTE: this will override the TimeSettings node.
 }
 ```
-# TemperatureOffsetMap, TemperatureSwingMultiplierMap, and PressureMultiplierMap  
 
-These three maps are grouped into one section because they have nearly identical functionality, and all have the same keys.
+# FloatCurves
 
-For this example, I will show how a `TemperatureOffsetMap` is set up, though all three of these maps are set up in the same way.
+There are two FloatCurves that AdvAtmoTools can use: 
+- MolarMassCurve, which defines the avg. molar mass as a function of altitude
+- AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude
+
+Both of these floatcurves are placed inside the `AdvancedAtmosphereTools` top-level node, and function very similarly to the PressureCurve of a body, which defines static pressure as a function of altitude. 
+
+IMPORTANT: 
+- The units for molar mass are kg/mol, not g/mol. 
+- Adiabatic index is one I don't expect people to use very much. Look it up if you want to know more.
+
+As an example, here is how one might add a `MolarMassCurve` to Kerbin:
+
+```
+AdvancedAtmosphereTools
+{
+    body = Kerbin
+    
+    MolarMassCurve
+    {
+        //insert keys here
+    }
+}
+```
+
+# The Other Maps
+
+TemperatureOffsetMap, TemperatureSwingMultiplierMap, PressureOffsetMap, MolarMassOffsetMap, and AdiabaticIndexOffsetMap are grouped into one section because they have nearly identical functionality, and all have the same keys.
+
+For this example, I will show how a `TemperatureOffsetMap` is set up, though all of these maps are set up in the same way.
 
 **IMPORTANT:** Similar to the flowmaps, these maps should **not** be flipped on the horizontal or vertical axis.
 
-Using the same `MCWS_DATA` top-level node as the Flowmaps, we add a `TemperatureOffsetMap` node to the `MCWS_DATA` node:
+Using the same `AdvancedAtmosphereTools` top-level node as the Flowmaps, we add a `TemperatureOffsetMap` node to the `MCWS_DATA` node:
 ```
-MCWS_DATA
+AdvancedAtmosphereTools
 {
     body = Kerbin
     
