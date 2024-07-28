@@ -3,7 +3,8 @@ Advanced Atmosphere Tools primarily uses maps for its data. There are six maps a
 FloatCurves:
 - MolarMassCurve, which defines the avg. molar mass as a function of altitude
 - AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude.
- 
+
+
 Maps:
 - Flowmap, which encodes wind data as a texture
 - TemperatureOffsetMap, which adds a straight offset to the temperature in the area
