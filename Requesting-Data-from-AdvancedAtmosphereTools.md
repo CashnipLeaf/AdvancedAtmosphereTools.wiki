@@ -1,4 +1,4 @@
-MCWS allows other mods to request data through its API, which is a static class called `MCWS_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the FlightHandler), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
+Advanced Atmosphere Tools allows other mods to request data through its API, which is a static class called `AAT_API`. Both Global and Point data can be requested. You can request the instantaneous data being used by the mod's Flight Scene Handler (known internally as the FlightHandler), or you can request it from whatever body and timestamp you choose. In the latter case, MCWS will request global data from whichever mod has the data, and depending on if global or point data was requested, it will either pass the entire array or interpolate point data from it. 
 
 NOTE: all functions have their return value listed in front of the actual function name.
 
@@ -42,7 +42,7 @@ Where:
 - `alt` is the Altitude.
 - `time` is the Timestamp.
 
-MCWS will then try to retrieve the array of global data from the plugin that has registered for that body, then derive point data from that array. If the returned array of global data is null, MCWS will return a zero vector in the case of wind, or the stock parameter from the given body based on altitude in the case of temperature and pressure.
+AAT will then try to retrieve the array of global data from the plugin that has registered for that body, then derive point data from that array. If the returned array of global data is null, MCWS will return a zero vector in the case of wind, or the stock parameter from the given body based on altitude in the case of temperature and pressure.
 
 All three functions will throw one of the following exceptions if the corresponding condition is met:
 - `ArgumentNullException()`: The `body` argument was null or returned an empty string.
@@ -53,11 +53,11 @@ If the data retrieval process itself throws an exception, MCWS will return the a
 # Requesting Data: An Example
 You can call all of the above-listed functions directly by adding MCWS as a project reference, then add the following to whatever file will access the API:
 ```cs
-using ModularClimateWeatherSystems;
+using AdvancedAtmosphereTools;
 ```
 You can then call the functions directly like so:
 ```cs
-MCWS_API.GetCurrentWindVec();
+AAT_API.GetCurrentWindVec();
 ```
 However, if that is not possible or practical for whatever reason, you can also use the `System.Reflection` library to access the API. Below is an example of how to do that, with this specific example fetching the wind vector, temperature, and pressure being used by the `FlightHandler`:
 ```cs
@@ -66,10 +66,10 @@ using System.Reflection;
 using UnityEngine;
 
 //Replace the namespace with the namespace of your mod.
-namespace MCWS_Example_Plugin
+namespace AAT_Example_Plugin
 {
     [KSPAddon(KSPAddon.Startup.Flight, false)]
-    public class MCWS_Register : MonoBehaviour
+    public class AAT_Register : MonoBehaviour
     {
         //the info about the methods
         MethodInfo wind;
@@ -83,31 +83,31 @@ namespace MCWS_Example_Plugin
                 Type MCWS = null;
                 foreach (var assembly in AssemblyLoader.loadedAssemblies)
                 {
-                    if (assembly.name == "ModularClimateWeatherSystems")
+                    if (assembly.name == "AdvancedAtmosphereTools")
                     {
                         var types = assembly.assembly.GetExportedTypes();
                         foreach (var type in types)
                         {
-                            if (type.FullName == "ModularClimateWeatherSystems.MCWS_API")
+                            if (type.FullName == "AdvancedAtmosphereTools.AAT_API")
                             {
-                                MCWS = type;
+                                AAT = type;
                             }
                         }
                     }
                 }
-                if (MCWS != null)
+                if (AAT != null)
                 {
                     //Get the method info
-                    wind = MCWS.GetMethod("GetCurrentWindVec");
-                    temperature = MCWS.GetMethod("GetCurrentTemperature");
-                    pressure = MCWS.GetMethod("GetCurrentPressure");
+                    wind = AAT.GetMethod("GetCurrentWindVec");
+                    temperature = AAT.GetMethod("GetCurrentTemperature");
+                    pressure = AAT.GetMethod("GetCurrentPressure");
 
                     return;
                 }
             }
             catch (Exception e)
             {
-                Debug.LogError("Exception thrown when retrieving MCWS API information: " + e.ToString());
+                Debug.LogError("Exception thrown when retrieving AdvancedAtmosphereTools API information: " + e.ToString());
             }
         }
 
