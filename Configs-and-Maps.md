@@ -1,10 +1,6 @@
-Advanced Atmosphere Tools primarily uses maps for its data. There are six maps and two floatcurves that AdvAtmoTools will accept:  
+Advanced Atmosphere Tools primarily uses maps for its data. Config options that do not involve maps are covered in the **More Config Options** page.
 
-**FloatCurves:**
-- MolarMassCurve, which defines the avg. molar mass as a function of altitude
-- AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude.
-
-A given body can only have one MolarMassCurve and one AdiabaticIndexCurve.
+There are six maps that AdvAtmoTools will accept:  
 
 **Maps:**
 - Flowmap, which encodes wind data as a texture
