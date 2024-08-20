@@ -1,4 +1,4 @@
-This section covers config options that do not involve maps. 
+This section covers config options that do not involve maps. These are best suited to body-wide changes.
 
 # Non-breathable Oxygenated Atmospheres  
 
