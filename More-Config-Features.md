@@ -9,6 +9,7 @@ There are two FloatCurves that AdvAtmoTools can use:
 Both of these floatcurves are placed inside the `AdvancedAtmosphereTools` top-level node, and function very similarly to the PressureCurve of a body, which defines static pressure as a function of altitude. 
 
 IMPORTANT: 
+- A given body can only have one MolarMassCurve and one AdiabaticIndexCurve.
 - The units for molar mass are kg/mol, not g/mol. 
 - Adiabatic index is one I don't expect people to use very much. Look it up if you want to know more.
 
