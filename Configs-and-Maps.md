@@ -1,4 +1,4 @@
-Advanced Atmosphere Tools primarily uses maps for its data. 
+Advanced Atmosphere Tools primarily uses maps for its data.   
 Config options that do not involve maps are covered in the _**More Config Features**_ page.
 
 There are six maps that AdvAtmoTools will accept:  
