@@ -188,9 +188,9 @@ For the `TemperatureOffsetMap`, the value derived from the map will get directly
 
 For both the `TemperatureSwingMultiplierMap` and `PressureMultiplierMap`, the value derived from the map is added to 1. As an example, if the value derived from a `PressureMultiplierMap` is 0.1, this will correspond to a 1.1x multiplier (10% increase) to static pressure, while a derived value of -0.1 corresponds to a 0.9x multiplier (10% decrease) to static pressure.
 
-## Map Scrolling
+# Map Scrolling
 
-All four maps have the ability to scroll across the body in the east/west direction. You must first enter the following key into the map's node to specify that it can scroll:
+All six maps have the ability to scroll across the body in the east/west direction. You must first enter the following key into the map's node to specify that it can scroll:
 ```
 canScroll = True
 ```
