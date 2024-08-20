@@ -1,10 +1,24 @@
 This section covers config options that do not involve maps. These are best suited to body-wide changes.
 
+# Non-breathable Oxygenated Atmospheres  
+
+Normally in KSP, if an atmosphere has oxygen, it is also assumed to be breathable. However, in real life, this may not necessarily be the case. There are many reasons why an atmosphere containing oxygen might not be breathable, such as too much oxygen, too little oxygen, or the presence of some other compound in the air that's poisonous. However, Jet engines may still work in such an atmosphere, even if Kerbals cannot breathe in it.
+
+Advanced Atmosphere Tools adds a config option for instances like these. It goes under the same `AdvancedAtmosphereTools` that all the other config options go under. As an example, let's give Laythe a toxic atmosphere under the pretense of it having some mystery toxin in the atmosphere:
+```
+AdvancedAtmosphereTools
+{
+    body = Laythe
+
+    atmosphereIsToxic = true
+    atmosphereIsToxicMessage = There is some mysterious toxin in the atmosphere.
+}
+```
+Additionally, the message that appears when the Kerbal is shown to be unable to take off their helmet can be customized to the user's liking.
+
 # MolarMassCurve and AdiabaticIndexCurve
 
-There are two FloatCurves that AdvAtmoTools can use: 
-- MolarMassCurve, which defines the avg. molar mass as a function of altitude
-- AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude
+The following two floatcurves define the average molar mass and the adiabatic index, respectively, as a function of altitude. 
 
 Both of these floatcurves are placed inside the `AdvancedAtmosphereTools` top-level node, and function very similarly to the PressureCurve of a body, which defines static pressure as a function of altitude. 
 
@@ -28,22 +42,6 @@ AdvancedAtmosphereTools
     }
 }
 ```
-
-# Non-breathable Oxygenated Atmospheres  
-
-Normally in KSP, if an atmosphere has oxygen, it is also assumed to be breathable. However, in real life, this may not necessarily be the case. There are many reasons why an atmosphere containing oxygen might not be breathable, such as too much oxygen, too little oxygen, or the presence of some other compound in the air that's poisonous. However, Jet engines may still work in such an atmosphere, even if Kerbals cannot breathe in it.
-
-Advanced Atmosphere Tools adds a config option for instances like these. It goes under the same `AdvancedAtmosphereTools` that all the other config options go under. As an example, let's give Laythe a toxic atmosphere under the pretense of it having some mystery toxin in the atmosphere:
-```
-AdvancedAtmosphereTools
-{
-    body = Laythe
-
-    atmosphereIsToxic = true
-    atmosphereIsToxicMessage = There is some mysterious toxin in the atmosphere.
-}
-```
-Additionally, the message that appears when the Kerbal is shown to be unable to take off their helmet can be customized to the user's liking.
 
 # Max Temperature Angle Offset  
 
