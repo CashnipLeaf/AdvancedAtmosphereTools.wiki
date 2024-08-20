@@ -1,5 +1,33 @@
 This section covers config options that do not involve maps. These are best suited to body-wide changes.
 
+# MolarMassCurve and AdiabaticIndexCurve
+
+There are two FloatCurves that AdvAtmoTools can use: 
+- MolarMassCurve, which defines the avg. molar mass as a function of altitude
+- AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude
+
+Both of these floatcurves are placed inside the `AdvancedAtmosphereTools` top-level node, and function very similarly to the PressureCurve of a body, which defines static pressure as a function of altitude. 
+
+IMPORTANT: 
+- The units for molar mass are kg/mol, not g/mol. 
+- Adiabatic index is one I don't expect people to use very much. Look it up if you want to know more.
+
+As an example, here is how one might add a `MolarMassCurve` to Kerbin:
+```
+AdvancedAtmosphereTools
+{
+    body = Kerbin
+    
+    MolarMassCurve
+    {
+        key = 0 0.029 0 0
+        key = 30000 0.029 0 -4E-6
+        key = 31500 0.023 -4E-6 0
+        key = 70000 0.023 0 0
+    }
+}
+```
+
 # Non-breathable Oxygenated Atmospheres  
 
 Normally in KSP, if an atmosphere has oxygen, it is also assumed to be breathable. However, in real life, this may not necessarily be the case. There are many reasons why an atmosphere containing oxygen might not be breathable, such as too much oxygen, too little oxygen, or the presence of some other compound in the air that's poisonous. However, Jet engines may still work in such an atmosphere, even if Kerbals cannot breathe in it.
