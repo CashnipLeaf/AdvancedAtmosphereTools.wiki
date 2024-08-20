@@ -147,32 +147,6 @@ TimeSpeedMultiplierCurve
 }
 ```
 
-# FloatCurves
-
-There are two FloatCurves that AdvAtmoTools can use: 
-- MolarMassCurve, which defines the avg. molar mass as a function of altitude
-- AdiabaticIndexCurve, which defines the adiabatic index as a function of altitude
-
-Both of these floatcurves are placed inside the `AdvancedAtmosphereTools` top-level node, and function very similarly to the PressureCurve of a body, which defines static pressure as a function of altitude. 
-
-IMPORTANT: 
-- The units for molar mass are kg/mol, not g/mol. 
-- Adiabatic index is one I don't expect people to use very much. Look it up if you want to know more.
-
-As an example, here is how one might add a `MolarMassCurve` to Kerbin:
-
-```
-AdvancedAtmosphereTools
-{
-    body = Kerbin
-    
-    MolarMassCurve
-    {
-        //insert keys here
-    }
-}
-```
-
 # The Other Maps
 
 TemperatureOffsetMap, TemperatureSwingMultiplierMap, PressureOffsetMap, MolarMassOffsetMap, and AdiabaticIndexOffsetMap are grouped into one section because they have nearly identical functionality, and all have the same keys.
