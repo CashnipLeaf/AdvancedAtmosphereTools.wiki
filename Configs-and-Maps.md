@@ -125,7 +125,7 @@ VerticalAltitudeSpeedMultiplierCurve
     //Adds an additional multiplier to the vertical (blue) wind component based on altitude.
 }
 ```
-These next few options allow you to make the flowmap's wind patterns more dynamic by having them change over time. Time is measured in seconds since the start of the save (Year 1, Day 1, 0h, 0m, 0s).
+These next few options allow you to make the flowmap's wind patterns more dynamic by having them change over time. Time is measured in seconds since the start of the save (Year 1, Day 1, 0h, 0m, 0s), while true anomaly is measured in degrees (0-360, with 0/360 being periapsis, and 180 being apoapsis).
 ```
 TimeSettings //controls fade-in and fade-out
 {
@@ -142,8 +142,12 @@ TimeSpeedMultiplierCurve
     //This multiplier is applied to all three components of the wind speed
     //NOTE: this will override the TimeSettings node.
 }
-```
 
+TrueAnomalySpeedMultiplierCurve
+{
+    //float curve specifying a wind speed multiplier based on true anomaly
+}
+```
 # The Other Maps
 
 TemperatureOffsetMap, TemperatureSwingMultiplierMap, PressureOffsetMap, MolarMassOffsetMap, and AdiabaticIndexOffsetMap are grouped into one section because they have nearly identical functionality, and all have the same keys.
@@ -180,6 +184,11 @@ AltitudeMultiplierCurve
 TimeMultiplierCurve
 {
     //float curve specifying a multiplier for the effect based on time.
+}
+
+TrueAnomalyMultiplierCurve
+{
+    //float curve specifying a multiplier for the effect based on true anomaly from 0-360 degrees, with 0/360 being periapsis, and 180 being apoapsis
 }
 ```
 If this looks somewhat similar to a heightmap's node, that is intentional. This is intended to be used by planet modders who are used to PQS mods.
