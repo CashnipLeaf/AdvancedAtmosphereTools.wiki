@@ -65,7 +65,7 @@ AdvancedAtmosphereTools
 
 Advanced Atmosphere Tools adds two float curves to alter atmospheric pressure and molar mass based on True Anomaly. This may be useful for bodies with eccentric orbits where some compound freezes out of the atmosphere as the body gets farther from its star, then that same compound sublimates as the body nears periapsis.
 
-The first floatcurve, `TrueAnomalyMolarMassOffsetCurve`, adds an offset to the body's molar mass. 
+The first floatcurve, `TrueAnomalyMolarMassOffsetCurve`, adds an offset to the body's molar mass, in kg/mol (not g/mol). 
 
 The second, `TrueAnomalyPressureMultiplierCurve`, adds a multiplier to overall pressure.
 ```
