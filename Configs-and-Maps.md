@@ -150,7 +150,7 @@ TrueAnomalySpeedMultiplierCurve
 ```
 # The Other Maps
 
-TemperatureOffsetMap, TemperatureSwingMultiplierMap, PressureOffsetMap, MolarMassOffsetMap, and AdiabaticIndexOffsetMap are grouped into one section because they have nearly identical functionality, and all have the same keys.
+TemperatureOffsetMap, TemperatureSwingMultiplierMap, PressureMultiplierMap, MolarMassOffsetMap, and AdiabaticIndexOffsetMap are grouped into one section because they have nearly identical functionality, and all have the same keys.
 
 For this example, I will show how a `TemperatureOffsetMap` is set up, though all of these maps are set up in the same way.
 
